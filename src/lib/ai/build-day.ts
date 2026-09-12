@@ -154,28 +154,40 @@ function buildAnchors(input: BuildDayInput): {
   const t = input.travel;
   if (t && t.destination.trim() && t.arriveBy && t.travelMins > 0) {
     const arrive = toMin(t.arriveBy);
-    const leave = arrive - t.travelMins;
+    // Work in RAW minutes (which can go negative for a very early arrival) and
+    // clamp to 00:00 for display/anchors. Comparing the RAW value keeps the
+    // day-start extension correct — using the wrapped fmt() string turned a
+    // negative wake time into a late-evening time and dropped the blocks.
+    const leaveRaw = arrive - t.travelMins;
+    const leave = Math.max(0, leaveRaw);
     leaveBy = fmt(leave);
-    anchors.push({
-      s: leave,
-      e: arrive,
-      label: `Travel to ${t.destination.trim()}`,
-      type: "travel",
-      note: `${modeVerb(t.mode)} — about ${fmtDur(t.travelMins)}${t.start.trim() ? ` from ${t.start.trim()}` : ""}.`,
-    });
-    if (t.getReadyMins > 0) {
-      const wake = leave - t.getReadyMins;
-      wakeUp = fmt(wake);
+    if (arrive > leave) {
       anchors.push({
-        s: wake,
-        e: leave,
-        label: "Wake up & get ready",
-        type: "fixed",
-        note: `Up, ready and out the door by ${to12h(leaveBy)}.`,
+        s: leave,
+        e: arrive,
+        label: `Travel to ${t.destination.trim()}`,
+        type: "travel",
+        note: `${modeVerb(t.mode)} — about ${fmtDur(t.travelMins)}${t.start.trim() ? ` from ${t.start.trim()}` : ""}.`,
       });
     }
-    // If the trip starts before the stated day, pull the day start earlier.
-    const earliest = wakeUp ? toMin(wakeUp) : leave;
+    let wakeRaw: number | null = null;
+    if (t.getReadyMins > 0) {
+      wakeRaw = leaveRaw - t.getReadyMins;
+      const wake = Math.max(0, wakeRaw);
+      wakeUp = fmt(wake);
+      if (leave > wake) {
+        anchors.push({
+          s: wake,
+          e: leave,
+          label: "Wake up & get ready",
+          type: "fixed",
+          note: `Up, ready and out the door by ${to12h(leaveBy)}.`,
+        });
+      }
+    }
+    // If the trip starts before the stated day, pull the day start earlier —
+    // using the clamped raw earliest minute, never the wrapped string.
+    const earliest = Math.max(0, wakeRaw != null ? wakeRaw : leaveRaw);
     if (earliest < toMin(dayStart)) dayStart = fmt(earliest);
     travelNote = `Leave by ${to12h(leaveBy)} to reach ${t.destination.trim()} by ${to12h(t.arriveBy)}${
       wakeUp ? `, so wake up around ${to12h(wakeUp)}` : ""
@@ -195,9 +207,15 @@ function buildAnchors(input: BuildDayInput): {
     add(m.dinner, m.dinnerAt, MEAL_DEFAULTS.dinner, "Dinner");
   }
 
-  // Resolve overlaps by sorting; the scheduler skips anything that collides.
-  anchors.sort((a, b) => a.s - b.s);
-  return { anchors, dayStart, wakeUp, leaveBy, travelNote };
+  // Hard anchors (real commitments, travel, get-ready) must NEVER be dropped in
+  // favour of an auto-inserted default meal. Drop any meal that overlaps a hard
+  // anchor instead — losing an auto-scheduled meal is fine; losing the user's
+  // 1:30 client call because lunch defaulted to 1:00 is not.
+  const hard = anchors.filter((a) => a.type !== "meal");
+  const overlapsHard = (m: Anchor) => hard.some((h) => m.s < h.e && h.s < m.e);
+  const meals = anchors.filter((a) => a.type === "meal" && !overlapsHard(a));
+  const resolved = [...hard, ...meals].sort((a, b) => a.s - b.s);
+  return { anchors: resolved, dayStart, wakeUp, leaveBy, travelNote };
 }
 
 function modeVerb(mode: TravelMode): string {
@@ -225,6 +243,10 @@ export async function buildDayPlan(input: BuildDayInput): Promise<DayPlan> {
       const raw = await provider.chat({
         json: true,
         temperature: 0.4,
+        // A full-day JSON schedule routinely needs more than the 5s default,
+        // which was silently aborting real generations and falling back to the
+        // local heuristic. Match the assistant/feature-builder budget.
+        timeoutMs: 20_000,
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user", content: userPrompt(input, derived) },

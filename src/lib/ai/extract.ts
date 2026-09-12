@@ -100,6 +100,9 @@ ${text.slice(0, 12_000)}
 
   const raw = await provider.chat({
     json: true,
+    // Extracting a long document takes longer than the 5s default, which was
+    // aborting real extractions and quietly falling back to the local parser.
+    timeoutMs: 20_000,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: userContent },
@@ -122,6 +125,8 @@ export async function extractFromImage(
 
   const raw = await provider.chat({
     json: true,
+    // OCR + extraction from an image needs well over the 5s default.
+    timeoutMs: 25_000,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       {

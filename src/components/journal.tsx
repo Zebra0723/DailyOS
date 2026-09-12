@@ -98,6 +98,10 @@ export function JournalManager({ userId }: { userId: string }) {
   const [calMonth, setCalMonth] = React.useState(() => new Date().getMonth());
   const [calYear, setCalYear] = React.useState(() => new Date().getFullYear());
   const hydratedRef = React.useRef(false);
+  // Scope the local mirror per account so a shared browser/PWA never shows or
+  // syncs one account's private diary into another's (the remote copy is
+  // already user-scoped server-side). Matches the micro-journal widget.
+  const localKey = userId ? `${STORAGE_KEY}:${userId}` : STORAGE_KEY;
 
   const pushRemote = React.useMemo(
     () => debounce((v: JournalEntry[]) => void saveRemote(STORAGE_KEY, v), 800),
@@ -110,7 +114,7 @@ export function JournalManager({ userId }: { userId: string }) {
     (async () => {
       let local: JournalEntry[] = [];
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(localKey);
         if (raw) local = JSON.parse(raw) as JournalEntry[];
       } catch {}
       if (!active) return;
@@ -120,7 +124,7 @@ export function JournalManager({ userId }: { userId: string }) {
       if (!active) return;
       if (Array.isArray(remote) && remote.length > 0) {
         setEntries(remote);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(remote)); } catch {}
+        try { localStorage.setItem(localKey, JSON.stringify(remote)); } catch {}
       } else if (local.length > 0) {
         void saveRemote(STORAGE_KEY, local);
       }
@@ -133,11 +137,11 @@ export function JournalManager({ userId }: { userId: string }) {
       hydratedRef.current = true;
     })();
     return () => { active = false; };
-  }, []);
+  }, [localKey]);
 
   function persist(next: JournalEntry[]) {
     setEntries(next);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+    try { localStorage.setItem(localKey, JSON.stringify(next)); } catch {}
     if (hydratedRef.current) pushRemote(next);
   }
 

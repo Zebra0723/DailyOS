@@ -207,20 +207,20 @@ export function BuildMyDay() {
     });
   }
   function moveBlock(i: number, dir: -1 | 1) {
-    setPlan((p) => {
-      if (!p) return p;
-      const j = i + dir;
-      if (j < 0 || j >= p.blocks.length) return p;
-      const next = [...p.blocks];
-      // Swap the two blocks' CONTENT but keep each time slot where it is, so the
-      // schedule stays in chronological order — the activity just moves earlier
-      // or later, taking on that slot's time.
-      const a = next[i];
-      const b = next[j];
-      next[i] = { ...b, start: a.start, end: a.end };
-      next[j] = { ...a, start: b.start, end: b.end };
-      return { ...p, blocks: next };
-    });
+    if (!plan) return;
+    const j = i + dir;
+    if (j < 0 || j >= plan.blocks.length) return;
+    const next = [...plan.blocks];
+    // Swap the two blocks' CONTENT but keep each time slot where it is, so the
+    // schedule stays in chronological order — the activity just moves earlier
+    // or later, taking on that slot's time.
+    const a = next[i];
+    const b = next[j];
+    next[i] = { ...b, start: a.start, end: a.end };
+    next[j] = { ...a, start: b.start, end: b.end };
+    // Route through setBlocks so the reorder is persisted like every other edit
+    // (it previously used setPlan directly and was never saved to 'day-plan').
+    setBlocks(next);
     setEditing(null);
   }
   function deleteBlock(i: number) {
