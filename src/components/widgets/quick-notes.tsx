@@ -9,17 +9,30 @@ const STORAGE_KEY = "widget-quick-notes";
 
 export function QuickNotesWidget({ userId }: { userId?: string }) {
   const [text, setText] = React.useState("");
+  // Once the user types, never let a late remote load overwrite their edit.
+  const dirtyRef = React.useRef(false);
 
   // Per-account local cache; the remote copy is already scoped to the account.
   const localKey = userId ? `${STORAGE_KEY}:${userId}` : STORAGE_KEY;
 
   React.useEffect(() => {
+    let active = true;
     (async () => {
       const remote = await loadRemote<{ text: string }>(STORAGE_KEY);
-      if (remote?.text) { setText(remote.text); return; }
+      if (!active || dirtyRef.current) return;
+      // Distinguish "no remote row" from an intentionally-cleared empty note:
+      // a remote empty string must win (so a clear on another device syncs),
+      // and only a missing remote falls back to the local mirror.
+      if (remote && typeof remote.text === "string") {
+        setText(remote.text);
+        return;
+      }
       const local = localStorage.getItem(localKey);
-      if (local) setText(local);
+      if (local && active && !dirtyRef.current) setText(local);
     })();
+    return () => {
+      active = false;
+    };
   }, [localKey]);
 
   const save = React.useMemo(
@@ -32,6 +45,7 @@ export function QuickNotesWidget({ userId }: { userId?: string }) {
   );
 
   function onChange(val: string) {
+    dirtyRef.current = true;
     setText(val);
     save(val);
   }

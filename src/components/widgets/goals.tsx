@@ -18,19 +18,25 @@ export function GoalsWidget({ userId }: { userId?: string }) {
 
   // Per-account local cache; the remote copy is already scoped to the account.
   const localKey = userId ? `${STORAGE_KEY}:${userId}` : STORAGE_KEY;
+  // Once the user edits, a late remote load must not clobber their change.
+  const dirtyRef = React.useRef(false);
 
   React.useEffect(() => {
+    let active = true;
     (async () => {
       const remote = await loadRemote<GoalData>(STORAGE_KEY);
+      if (!active || dirtyRef.current) return;
       if (remote?.goals) { setData(remote); return; }
       try {
         const local = localStorage.getItem(localKey);
-        if (local) setData(JSON.parse(local));
+        if (local && active && !dirtyRef.current) setData(JSON.parse(local));
       } catch {}
     })();
+    return () => { active = false; };
   }, [localKey]);
 
   function persist(next: GoalData) {
+    dirtyRef.current = true;
     setData(next);
     localStorage.setItem(localKey, JSON.stringify(next));
     saveRemote(STORAGE_KEY, next);

@@ -48,7 +48,7 @@ export function regenerateAlerts(
     const prior = byKey.get(k);
     // A resolved/snoozed alert that's no longer snoozed stays as the user left it.
     if (prior) {
-      return {
+      const merged = {
         ...prior,
         title: d.title,
         message: d.message,
@@ -56,6 +56,17 @@ export function regenerateAlerts(
         dueDate: d.dueDate,
         updatedAt: now,
       };
+      // A snooze is temporary: once its window has passed and the condition
+      // still holds, reopen it — otherwise snoozedUntil was written but never
+      // read, so a snooze became a permanent silent dismissal.
+      if (
+        merged.status === "Snoozed" &&
+        merged.snoozedUntil &&
+        Date.parse(merged.snoozedUntil) < Date.now()
+      ) {
+        return { ...merged, status: "Open", snoozedUntil: undefined };
+      }
+      return merged;
     }
     return {
       id: `al_${k}`,

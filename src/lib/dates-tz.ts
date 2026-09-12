@@ -55,6 +55,24 @@ export function normalizeEventTime(
     .match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
   if (!m) return null;
   const [, y, mo, d, hh, mi] = m;
+  // Validate the actual calendar date — the regex only checks shape, so
+  // "2026-02-30" or "2026-13-01" would otherwise pass and later be rejected by
+  // Postgres (timestamptz out of range), dropping the event this is meant to
+  // prevent. Round-trip through Date.UTC and require the components to survive.
+  const yy = Number(y);
+  const mm = Number(mo);
+  const dd = Number(d);
+  const h = hh ? Number(hh) : 9;
+  const mn = mi ? Number(mi) : 0;
+  if (mm < 1 || mm > 12 || dd < 1 || dd > 31 || h > 23 || mn > 59) return null;
+  const dt = new Date(Date.UTC(yy, mm - 1, dd, h, mn));
+  if (
+    dt.getUTCFullYear() !== yy ||
+    dt.getUTCMonth() !== mm - 1 ||
+    dt.getUTCDate() !== dd
+  ) {
+    return null;
+  }
   return `${y}-${mo}-${d}T${hh ?? "09"}:${mi ?? "00"}:00Z`;
 }
 

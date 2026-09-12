@@ -50,6 +50,8 @@ export function MicroJournalWidget({ userId }: { userId?: string }) {
 
   // Per-account local cache; the remote copy is already scoped to the account.
   const localKey = userId ? `${STORAGE_KEY}:${userId}` : STORAGE_KEY;
+  // Once the user types today's line, a late remote load must not overwrite it.
+  const dirtyRef = React.useRef(false);
 
   const pushRemote = React.useMemo(
     () => debounce((v: JournalEntry[]) => void saveRemote(STORAGE_KEY, v), 600),
@@ -57,15 +59,18 @@ export function MicroJournalWidget({ userId }: { userId?: string }) {
   );
 
   React.useEffect(() => {
+    let active = true;
     (async () => {
       let local: JournalEntry[] = [];
       try {
         const raw = localStorage.getItem(localKey);
         if (raw) local = JSON.parse(raw) as JournalEntry[];
       } catch {}
+      if (!active || dirtyRef.current) return;
       setEntries(local);
 
       const remote = await loadRemote<JournalEntry[]>(STORAGE_KEY);
+      if (!active || dirtyRef.current) return;
       if (Array.isArray(remote) && remote.length > 0) {
         setEntries(remote);
         local = remote;
@@ -74,12 +79,14 @@ export function MicroJournalWidget({ userId }: { userId?: string }) {
       }
 
       const todayEntry = local.find((e) => e.date === toDateStr(new Date()));
-      if (todayEntry) setDraft(todayEntry.text);
+      if (todayEntry && !dirtyRef.current) setDraft(todayEntry.text);
       setLoaded(true);
     })();
+    return () => { active = false; };
   }, [localKey]);
 
   function save() {
+    dirtyRef.current = true;
     const text = draft.trim();
     if (!text) return;
     const existing = entries.find((e) => e.date === today);
@@ -116,7 +123,7 @@ export function MicroJournalWidget({ userId }: { userId?: string }) {
             <div className="flex gap-2">
               <Input
                 value={draft}
-                onChange={(e) => setDraft(e.target.value)}
+                onChange={(e) => { dirtyRef.current = true; setDraft(e.target.value); }}
                 onBlur={save}
                 onKeyDown={(e) => e.key === "Enter" && save()}
                 placeholder={todayEntry ? todayEntry.text : "How was today in one line?"}
