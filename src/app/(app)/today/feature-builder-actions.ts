@@ -2,21 +2,13 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { isAdminUser } from "@/lib/admin-user";
+import { effectiveTierFromApp } from "@/lib/entitlement";
 import { buildFeature } from "@/lib/ai/feature-builder";
 import type { WidgetSpec } from "@/lib/widgets/spec";
 
 export type BuildFeatureResponse =
   | { ok: true; spec: WidgetSpec; usedAI: boolean }
   | { ok: false; error: string };
-
-/** A lapsed plan is free again — same rule the rest of the app uses. */
-function effectiveTier(meta: Record<string, unknown> | undefined): string {
-  const raw = (meta?.tier as string) ?? (meta?.plan as string) ?? "free";
-  if (raw !== "plus" && raw !== "pro") return "free";
-  const expMs = meta?.plan_exp == null ? 0 : Number(meta.plan_exp);
-  if (expMs > 0 && Date.now() > expMs) return "free";
-  return raw;
-}
 
 /**
  * Build a widget from a plain-English description.
@@ -39,7 +31,9 @@ export async function buildFeatureAction(
   } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: "You need to be signed in." };
 
-  const tier = effectiveTier(user.user_metadata);
+  // Read the authoritative entitlement from app_metadata (service-role only),
+  // never user_metadata — which the user can write themselves.
+  const tier = effectiveTierFromApp(user.app_metadata);
   if (tier !== "pro" && !isAdminUser(user)) {
     return { ok: false, error: "The AI Feature Builder is a Pro feature." };
   }

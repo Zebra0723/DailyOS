@@ -55,9 +55,11 @@ export async function POST(req: Request) {
 
   try {
     // Reuse the Stripe customer we stored on a previous purchase, so a user
-    // doesn't accumulate duplicate customers. (Managed mode: Stripe owns the
-    // customer, so we only prefill the email rather than pin an existing id.)
-    const existingCustomer = user.user_metadata?.stripe_customer as string | undefined;
+    // doesn't accumulate duplicate customers. Read it from app_metadata
+    // (service-role only) — user_metadata is user-writable and can't be trusted
+    // to attach a subscription to the right customer. (Managed mode: Stripe owns
+    // the customer, so we only prefill the email rather than pin an existing id.)
+    const existingCustomer = user.app_metadata?.stripe_customer as string | undefined;
 
     const common = {
       mode: "subscription" as const,

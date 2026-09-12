@@ -26,4 +26,4 @@ jobs:
         run: |
           BASE="${APP_URL:-https://www.dailyos.uk}"
           echo "Triggering ${BASE}/api/push/run"
-          curl -fsS --max-time 60 "${BASE}/api/push/run?key=${CRON_SECRET}" && echo "" && echo "triggered ok"
+          curl -fsS --max-time 60 -H "Authorization: Bearer ${CRON_SECRET}" "${BASE}/api/push/run" && echo "" && echo "triggered ok"

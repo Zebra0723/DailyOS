@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { getStripe, planForPriceId } from "@/lib/stripe";
 import { createServiceClient } from "@/lib/supabase/server";
 import { convertReferralForUser } from "@/lib/referral-convert";
+import { setSubscriptionTier } from "@/lib/entitlement";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,25 +14,16 @@ export const dynamic = "force-dynamic";
 // tier. Requests are verified with STRIPE_WEBHOOK_SECRET so only Stripe can
 // grant a plan.
 
-/** Set (or clear) a user's plan. plan=null downgrades to free. */
+/** Set (or clear) a user's Stripe subscription tier. plan=null clears it (the
+ *  user keeps any still-valid reward grant). Authoritative store is app_metadata
+ *  (service-role only); a reward grant in a separate slot is never clobbered. */
 async function setUserPlan(
   userId: string,
   plan: "plus" | "pro" | null,
   stripeCustomer?: string,
 ) {
   const admin = createServiceClient();
-  const { data } = await admin.auth.admin.getUserById(userId);
-  const existing = data?.user?.user_metadata ?? {};
-  await admin.auth.admin.updateUserById(userId, {
-    user_metadata: {
-      ...existing,
-      plan: plan ?? "free",
-      pro: plan === "pro",
-      // Stripe manages the lifecycle, so there's no manual expiry to track.
-      plan_exp: null,
-      ...(stripeCustomer ? { stripe_customer: stripeCustomer } : {}),
-    },
-  });
+  await setSubscriptionTier(admin, userId, plan, stripeCustomer);
 }
 
 function userIdFromSubscription(sub: Stripe.Subscription): string | null {
@@ -101,11 +93,20 @@ export async function POST(req: Request) {
         const sub = event.data.object as Stripe.Subscription;
         const userId = userIdFromSubscription(sub);
         if (!userId) break;
-        // Active/trialing → the plan the price maps to; anything else → free.
-        const active = sub.status === "active" || sub.status === "trialing";
+        // Keep access while the subscription is active/trialing, AND during the
+        // transient dunning states (past_due/unpaid/paused) where Stripe is
+        // still retrying and has NOT cancelled — downgrading then would strip a
+        // paying customer mid-cycle. Only terminal states clear the plan;
+        // customer.subscription.deleted is the real end of access.
+        const keepAccess =
+          sub.status === "active" ||
+          sub.status === "trialing" ||
+          sub.status === "past_due" ||
+          sub.status === "unpaid" ||
+          sub.status === "paused";
         await setUserPlan(
           userId,
-          active ? planFromSubscription(sub) : null,
+          keepAccess ? planFromSubscription(sub) : null,
           typeof sub.customer === "string" ? sub.customer : undefined,
         );
         break;
