@@ -14,8 +14,9 @@
 // Result: after any deploy, an online load is always coherent; an offline load
 // serves the last page you visited together with the chunks it was built with.
 
-const VERSION = "v5";
-const DEPLOY = "337";
+// Bumped to v6: purge any pre-fix PAGES_CACHE that may hold personalised pages.
+const VERSION = "v6";
+const DEPLOY = "338";
 const STATIC_CACHE = `dailyos-static-${VERSION}`;
 const PAGES_CACHE = `dailyos-pages-${VERSION}`;
 
@@ -70,11 +71,24 @@ self.addEventListener("fetch", (event) => {
 
   // ── Everything else (HTML navigations, etc.) ── network-first.
   if (event.request.mode === "navigate") {
+    // On sign-out, drop any cached personalised pages so they can never be
+    // served to the next account signed in on this browser/PWA.
+    if (url.pathname === "/auth/signout") {
+      event.waitUntil(caches.delete(PAGES_CACHE));
+      return; // hit the network normally
+    }
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(PAGES_CACHE).then((c) => c.put(event.request, clone));
+          // NEVER cache personalised HTML. Signed-in pages are force-dynamic and
+          // send Cache-Control: no-store/private; caching them risked serving one
+          // user's page (their name, tasks) to another user offline. Only cache
+          // responses that are explicitly safe to store.
+          const cc = (res.headers.get("Cache-Control") || "").toLowerCase();
+          if (res.ok && !cc.includes("no-store") && !cc.includes("private")) {
+            const clone = res.clone();
+            caches.open(PAGES_CACHE).then((c) => c.put(event.request, clone));
+          }
           return res;
         })
         .catch(() => caches.match(event.request).then((hit) => hit || caches.match("/"))),

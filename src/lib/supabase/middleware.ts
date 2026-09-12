@@ -110,16 +110,30 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Then read the global config (public-read table) for maintenance mode.
-  const cfgRes = await supabase
-    .from("app_config")
-    .select("value")
-    .eq("key", "global")
-    .maybeSingle()
-    .then(
-      (r) => r.data,
-      () => null,
+  // Read the global config for maintenance mode with a SERVICE-ROLE client:
+  // app_config's RLS doesn't grant normal users SELECT, so the user-scoped
+  // client always read null and maintenance mode silently never engaged (the
+  // (app) layout already learned this and uses the service client). A dedicated
+  // inline client avoids importing the next/headers-based server helper, which
+  // isn't available in middleware.
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  let cfgRes: { value?: unknown } | null = null;
+  if (serviceKey) {
+    const service = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      serviceKey,
+      { cookies: { getAll: () => [], setAll: () => {} } },
     );
+    cfgRes = await service
+      .from("app_config")
+      .select("value")
+      .eq("key", "global")
+      .maybeSingle()
+      .then(
+        (r) => r.data,
+        () => null,
+      );
+  }
 
   const { pathname } = request.nextUrl;
   const isProtected = PROTECTED_PREFIXES.some((p) => pathname.startsWith(p));
@@ -191,15 +205,19 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Valid session but no deadline cookie (never set, or dropped by the browser)
-  // → re-stamp a fresh window rather than signing them out. Keeps people logged
-  // in across tab closes / storage quirks.
+  // → re-stamp a fresh window rather than signing them out. We don't know the
+  // user's original "Remember me" choice here, so default to the LONGER window:
+  // re-stamping the 30-day window silently downgraded a 1-year "remember me"
+  // session whenever its marker cookie was evicted. Erring long keeps people
+  // logged in (matching the auth cookie's own long maxAge); it never logs
+  // someone out early against their choice.
   if (user && deadlineVal === undefined) {
     supabaseResponse.cookies.set(
       SESSION_DEADLINE_COOKIE,
-      String(deadlineFromNow(false, Date.now())),
+      String(deadlineFromNow(true, Date.now())),
       {
         path: "/",
-        maxAge: sessionMaxAgeSeconds(false),
+        maxAge: sessionMaxAgeSeconds(true),
         sameSite: "lax",
         secure: request.nextUrl.protocol === "https:",
       },

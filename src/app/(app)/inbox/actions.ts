@@ -136,55 +136,102 @@ export async function approveInboxItem(id: string, payload: ApprovePayload) {
     .single();
   if (itemErr) return { ok: false as const, error: itemErr.message };
 
-  // Clear any previously-approved children so re-approving doesn't duplicate.
-  // Independent of each other — run in parallel.
-  await Promise.all([
-    supabase.from("extracted_tasks").delete().eq("inbox_item_id", id),
-    supabase.from("calendar_events").delete().eq("inbox_item_id", id),
-    supabase.from("vault_items").delete().eq("inbox_item_id", id),
+  // Re-approving must never destroy already-saved data if a new insert fails.
+  // Postgres has no cross-request transaction here, so instead of delete-then-
+  // insert (which loses the old rows on a partial failure) we: capture the OLD
+  // child ids, insert the NEW rows, and only delete the old ones once every
+  // insert succeeds — rolling back the new rows if any insert fails.
+  const [oldTasks, oldEvents, oldVault] = await Promise.all([
+    supabase.from("extracted_tasks").select("id").eq("inbox_item_id", id),
+    supabase.from("calendar_events").select("id").eq("inbox_item_id", id),
+    supabase.from("vault_items").select("id").eq("inbox_item_id", id),
   ]);
+  const oldTaskIds = (oldTasks.data ?? []).map((r) => r.id);
+  const oldEventIds = (oldEvents.data ?? []).map((r) => r.id);
+  const oldVaultIds = (oldVault.data ?? []).map((r) => r.id);
+
+  const newTaskIds: string[] = [];
+  const newEventIds: string[] = [];
+  let newVaultId: string | null = null;
+  const rollback = async () => {
+    const dels = [];
+    if (newTaskIds.length) dels.push(supabase.from("extracted_tasks").delete().in("id", newTaskIds));
+    if (newEventIds.length) dels.push(supabase.from("calendar_events").delete().in("id", newEventIds));
+    if (newVaultId) dels.push(supabase.from("vault_items").delete().eq("id", newVaultId));
+    await Promise.all(dels);
+  };
 
   const cleanTasks = payload.tasks.filter((t) => t.title.trim());
   if (cleanTasks.length) {
-    const { error } = await supabase.from("extracted_tasks").insert(
-      cleanTasks.map((t) => ({
-        user_id: user.id,
-        inbox_item_id: id,
-        title: t.title.trim(),
-        description: t.description || null,
-        due_date: t.due_date || null,
-        priority: t.priority,
-        status: "pending" as const,
-      })),
-    );
-    if (error) return { ok: false as const, error: `Tasks: ${error.message}` };
+    const { data, error } = await supabase
+      .from("extracted_tasks")
+      .insert(
+        cleanTasks.map((t) => ({
+          user_id: user.id,
+          inbox_item_id: id,
+          title: t.title.trim(),
+          description: t.description || null,
+          due_date: t.due_date || null,
+          priority: t.priority,
+          status: "pending" as const,
+        })),
+      )
+      .select("id");
+    if (error) {
+      await rollback();
+      return { ok: false as const, error: `Tasks: ${error.message}` };
+    }
+    newTaskIds.push(...(data ?? []).map((r) => r.id));
   }
 
   const cleanEvents = payload.events.filter((e) => e.title.trim() && e.start_time);
   if (cleanEvents.length) {
-    const { error } = await supabase.from("calendar_events").insert(
-      cleanEvents.map((e) => ({
-        user_id: user.id,
-        inbox_item_id: id,
-        title: e.title.trim(),
-        description: e.description || null,
-        start_time: e.start_time,
-        end_time: e.end_time || null,
-        location: e.location || null,
-      })),
-    );
-    if (error) return { ok: false as const, error: `Events: ${error.message}` };
+    const { data, error } = await supabase
+      .from("calendar_events")
+      .insert(
+        cleanEvents.map((e) => ({
+          user_id: user.id,
+          inbox_item_id: id,
+          title: e.title.trim(),
+          description: e.description || null,
+          start_time: e.start_time,
+          end_time: e.end_time || null,
+          location: e.location || null,
+        })),
+      )
+      .select("id");
+    if (error) {
+      await rollback();
+      return { ok: false as const, error: `Events: ${error.message}` };
+    }
+    newEventIds.push(...(data ?? []).map((r) => r.id));
   }
 
   // Always create / refresh the vault entry so the item is findable.
-  const { error: vaultErr } = await supabase.from("vault_items").insert({
-    user_id: user.id,
-    inbox_item_id: id,
-    category: payload.vaultCategory,
-    title: (updated?.title as string | undefined) ?? "Untitled",
-    summary: payload.summary,
-  });
-  if (vaultErr) return { ok: false as const, error: `Vault: ${vaultErr.message}` };
+  const { data: vaultRow, error: vaultErr } = await supabase
+    .from("vault_items")
+    .insert({
+      user_id: user.id,
+      inbox_item_id: id,
+      category: payload.vaultCategory,
+      title: (updated?.title as string | undefined) ?? "Untitled",
+      summary: payload.summary,
+    })
+    .select("id")
+    .single();
+  if (vaultErr) {
+    await rollback();
+    return { ok: false as const, error: `Vault: ${vaultErr.message}` };
+  }
+  newVaultId = (vaultRow?.id as string | undefined) ?? null;
+
+  // Every insert succeeded — now it's safe to remove the previously-approved
+  // children (by their captured ids, so the new rows are untouched).
+  const oldDels = [];
+  if (oldTaskIds.length) oldDels.push(supabase.from("extracted_tasks").delete().in("id", oldTaskIds));
+  if (oldEventIds.length) oldDels.push(supabase.from("calendar_events").delete().in("id", oldEventIds));
+  if (oldVaultIds.length) oldDels.push(supabase.from("vault_items").delete().in("id", oldVaultIds));
+  await Promise.all(oldDels);
 
   await supabase.from("processing_logs").insert({
     user_id: user.id,

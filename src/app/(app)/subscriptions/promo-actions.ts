@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { applyGrant, clearGrant, setAdmin } from "@/lib/entitlement";
 
 // Server-side promo/admin code validation. Production codes live in Vercel
 // environment variables and never enter the client bundle. Public fallback
@@ -49,9 +50,9 @@ function resolvePromoCode(raw: string): PromoResult {
 
   // Default codes so the app works out of the box. These are visible in the
   // (public) source; set the env vars above to replace them with private ones.
+  // NOTE: no default grants ADMIN — admin has no public fallback (matching the
+  // header docstring); admin only ever comes from the private ADMIN_CODE env.
   switch (entered) {
-    case "HOMEOSVIP25":
-      return { ok: true, plan: "pro", admin: true };
     case "ARLEOPRO":
       return { ok: true, plan: "pro", admin: false };
     case "ARLEOPLUS":
@@ -62,8 +63,9 @@ function resolvePromoCode(raw: string): PromoResult {
   }
 }
 
-/** Validate and apply a promo in one Auth Admin update. Admin is written only
- * through the service client because user metadata is editable by the user. */
+/** Validate and apply a promo. The entitlement is written to app_metadata (via
+ * the service client) — the authoritative, user-unwritable store — so it can't
+ * be self-granted from the client, and admin only ever moves through here. */
 export async function redeemPromoCode(raw: string): Promise<PromoResult> {
   const result = resolvePromoCode(raw);
   if (!result.ok) return result;
@@ -75,23 +77,18 @@ export async function redeemPromoCode(raw: string): Promise<PromoResult> {
   if (!user) return { ok: false };
 
   const admin = createServiceClient();
-  const { error } = await admin.auth.admin.updateUserById(user.id, {
-    user_metadata: {
-      ...user.user_metadata,
-      plan: result.plan,
-      pro: result.plan === "pro",
-      plan_exp: null,
-    },
-    ...(result.admin || result.plan === "free"
-      ? {
-          app_metadata: {
-            ...user.app_metadata,
-            admin: result.admin,
-          },
-        }
-      : {}),
-  });
-  if (error) return { ok: false };
+  try {
+    if (result.plan === "free") {
+      // A reset: drop any reward/promo grant (and admin if this was ADMIN_CODE's
+      // reset). Leaves a real Stripe subscription untouched.
+      await clearGrant(admin, user.id, { revokeAdmin: true });
+    } else {
+      await applyGrant(admin, user.id, result.plan, null);
+      if (result.admin) await setAdmin(admin, user.id, true);
+    }
+  } catch {
+    return { ok: false };
+  }
 
   return result;
 }

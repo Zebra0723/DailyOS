@@ -227,42 +227,33 @@ export function usePlan(userId?: string): {
             : null;
           const metaAdmin = isAdminUser(user);
 
-          // Merge the two, never downgrading (lifetime beats time-limited).
-          const merged = mergeGrant(
-            { tier: readTierFor(uid), exp: localExp(uid) },
-            { tier: metaTier, exp: metaExp },
-          );
-          tier = merged.tier;
-          exp = merged.tier === "free" ? null : merged.exp;
+          // The server metadata is AUTHORITATIVE — it mirrors the effective tier
+          // from app_metadata (Stripe + reward grants), which only the service
+          // role can write. Adopt it directly (respecting expiry) rather than
+          // merging up from a stale localStorage cache: the old never-downgrade
+          // merge kept a cancelled subscriber on Pro forever, and re-wrote Pro
+          // back to the server. The client must never grant plan on the server.
+          tier = metaTier;
+          exp = metaTier === "free" ? null : metaExp;
           admin = metaAdmin;
 
-          // Heal whichever store is behind so the plan survives logout/login and
-          // separate PWA/Safari storage. Write directly (no PRO_EVENT) to avoid
-          // re-triggering this read.
-          if (tier !== "free") {
-            const lsBehind =
-              readTierFor(uid) !== tier || localExp(uid) !== (exp ?? null);
-            if (lsBehind && typeof window !== "undefined") {
-              try {
+          // Heal the local instant-paint cache to match the authoritative tier,
+          // INCLUDING clearing it on a downgrade to free. No server write.
+          if (typeof window !== "undefined") {
+            try {
+              if (tier === "free") {
+                localStorage.removeItem(tierKey(uid));
+                localStorage.removeItem(legacyProKey(uid));
+                localStorage.removeItem(tierExpKey(uid));
+              } else {
                 localStorage.setItem(tierKey(uid), tier);
                 if (tier === "pro") localStorage.setItem(legacyProKey(uid), "1");
                 else localStorage.removeItem(legacyProKey(uid));
                 if (exp) localStorage.setItem(tierExpKey(uid), String(exp));
                 else localStorage.removeItem(tierExpKey(uid));
-              } catch {
-                /* ignore */
               }
-            }
-            if (metaTier !== tier || metaExp !== (exp ?? null)) {
-              supabase.auth
-                .updateUser({
-                  data: {
-                    plan: tier,
-                    pro: tier === "pro",
-                    plan_exp: exp ?? null,
-                  },
-                })
-                .catch(() => {});
+            } catch {
+              /* ignore */
             }
           }
         }

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
 import { pushConfigured, sendOnce, broadcastToAll } from "@/lib/push-server";
 import { REWARD_CODE_TTL_DAYS, describeReward } from "@/lib/referral-rewards";
+import { effectiveTierFromApp } from "@/lib/entitlement";
 
 // Runs on a schedule (Vercel Cron, see vercel.json) and pushes the day's nudges:
 //   • a morning daily brief — today's events + tasks, fired in the user's 7am
@@ -38,15 +39,12 @@ function localDayHour(tz: string, nowMs: number): { ymd: string; hour: number } 
 
 function authorized(req: Request): boolean {
   const secret = process.env.CRON_SECRET;
-  // If no secret is configured, allow it (dev / manual).
-  if (!secret) return true;
-  // Accept the secret two ways so any cron service can call it:
-  //   1. Authorization: Bearer <secret>  (Vercel Cron / GitHub Actions send this)
-  //   2. ?key=<secret> in the URL         (easiest for external crons — no header)
-  if (req.headers.get("authorization") === `Bearer ${secret}`) return true;
-  const url = new URL(req.url);
-  const key = url.searchParams.get("key") ?? url.searchParams.get("secret");
-  return key === secret;
+  // Fail CLOSED: with no secret configured this endpoint (which fires broadcasts
+  // and every user's notifications) must not be open to the anonymous internet.
+  if (!secret) return false;
+  // Accept the secret ONLY via the Authorization header — never a URL query
+  // param, which leaks the secret into access logs, proxies and history.
+  return req.headers.get("authorization") === `Bearer ${secret}`;
 }
 
 /** The set of reward codes this user dismissed in the Today nudge (best-effort;
@@ -255,20 +253,14 @@ export async function GET(req: Request) {
       .eq("sent", false)
       .lte("send_at", nowIso);
 
-    // A user's effective plan tier (a lapsed plan is free again), same as the app.
-    const tierOf = (meta: Record<string, unknown> | undefined): string => {
-      const raw = (meta?.tier as string) ?? (meta?.plan as string) ?? "free";
-      if (raw !== "plus" && raw !== "pro") return "free";
-      const expMs = meta?.plan_exp == null ? 0 : Number(meta.plan_exp);
-      if (expMs > 0 && Date.now() > expMs) return "free";
-      return raw;
-    };
     // Lazily list users once, only if a scheduled broadcast targets specific tiers.
+    // Read the authoritative tier from app_metadata (service-role only), not the
+    // user-writable user_metadata.
     let userTiers: { id: string; tier: string }[] | null = null;
     const allowedIds = async (tiers: string[]): Promise<Set<string>> => {
       if (!userTiers) {
         const { data: u } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
-        userTiers = (u?.users ?? []).map((x) => ({ id: x.id, tier: tierOf(x.user_metadata) }));
+        userTiers = (u?.users ?? []).map((x) => ({ id: x.id, tier: effectiveTierFromApp(x.app_metadata) }));
       }
       const want = new Set(tiers);
       return new Set(userTiers.filter((x) => want.has(x.tier)).map((x) => x.id));

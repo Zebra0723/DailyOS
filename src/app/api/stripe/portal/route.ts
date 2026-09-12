@@ -22,7 +22,10 @@ export async function POST() {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  const customer = user.user_metadata?.stripe_customer as string | undefined;
+  // Read the Stripe customer from app_metadata (service-role only) — NOT
+  // user_metadata, which the user can write themselves and could point at
+  // someone else's customer to open their billing portal.
+  const customer = user.app_metadata?.stripe_customer as string | undefined;
   if (!customer) {
     return NextResponse.json({ error: "no-subscription" }, { status: 400 });
   }

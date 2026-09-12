@@ -4,9 +4,9 @@ import { createClient, createServiceClient } from "@/lib/supabase/server";
 import {
   describeReward,
   rewardCodeExpired,
-  REWARD_CODE_TTL_DAYS,
   type Reward,
 } from "@/lib/referral-rewards";
+import { applyGrant } from "@/lib/entitlement";
 
 type RedeemResult =
   | { ok: true; reward: Reward; label: string }
@@ -83,9 +83,6 @@ export async function redeemRewardCode(raw: string): Promise<RedeemResult> {
   if (!user) return { ok: false, reason: "no-user" };
 
   const admin = createServiceClient();
-  const cutoff = new Date(
-    Date.now() - REWARD_CODE_TTL_DAYS * 86_400_000,
-  ).toISOString();
   try {
     const { data: existing } = await admin
       .from("reward_codes")
@@ -94,24 +91,33 @@ export async function redeemRewardCode(raw: string): Promise<RedeemResult> {
       .maybeSingle();
 
     if (!existing) return { ok: false, reason: "invalid" };
-    if (existing.recipient_id && existing.recipient_id !== user.id)
+    // A code must belong to THIS account. recipient_id is only null when the
+    // original recipient's account was deleted (on delete set null); such an
+    // orphaned code must not be claimable by whoever happens to hold the string.
+    if (!existing.recipient_id || existing.recipient_id !== user.id)
       return { ok: false, reason: "invalid" };
     if (existing.used) return { ok: false, reason: "used" };
     if (rewardCodeExpired(existing.created_at, Date.now()))
       return { ok: false, reason: "expired" };
 
-    const { error } = await admin
+    // Claim atomically and REQUIRE exactly one affected row: supabase-js returns
+    // error=null for an UPDATE that matches zero rows, so without the .select()
+    // row-count check a concurrent double-redeem would both "succeed". The row
+    // is only claimed here if it was still unused.
+    const { data: claimed, error } = await admin
       .from("reward_codes")
       .update({
         used: true,
         used_by: user.id,
         used_at: new Date().toISOString(),
-        recipient_id: existing.recipient_id ?? user.id,
+        recipient_id: existing.recipient_id,
       })
       .eq("code", code)
-      .eq("used", false);
+      .eq("used", false)
+      .select("code");
 
     if (error) return { ok: false, reason: "not-active" };
+    if (!claimed || claimed.length === 0) return { ok: false, reason: "used" };
 
     const data = existing;
 
@@ -123,6 +129,15 @@ export async function redeemRewardCode(raw: string): Promise<RedeemResult> {
             days: data.plan_days ?? 0,
           }
         : { kind: "discount", percent: data.percent ?? 10 };
+
+    // A plan reward is entitlement — write it to the authoritative app_metadata
+    // store server-side (not via the client), merged so it never lowers a
+    // better existing grant. A discount reward is a Stripe code used at
+    // checkout, so it grants no in-app tier.
+    if (reward.kind === "plan") {
+      const expiresAt = reward.days > 0 ? Date.now() + reward.days * 86_400_000 : null;
+      await applyGrant(admin, user.id, reward.tier, expiresAt);
+    }
 
     return { ok: true, reward, label: describeReward(reward) };
   } catch {
