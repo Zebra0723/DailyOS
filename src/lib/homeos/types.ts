@@ -333,6 +333,13 @@ export interface HomeOSData {
   concerns: HomeConcern[];
   todayActions: DailyOSTodayAction[];
   settings: HomeOSSettings;
+  /**
+   * Epoch ms of the last real mutation, stamped by the store. Used for
+   * cross-device newest-wins reconciliation so an offline edit is never
+   * silently clobbered by an older remote copy. Optional for legacy blobs
+   * written before this field existed (treated as 0 / oldest).
+   */
+  updatedAt?: number;
 }
 
 // ---- Allowed-value lists (for forms / filters) -----------------------------

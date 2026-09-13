@@ -42,7 +42,7 @@ export async function testAIAction(prompt: string) {
  *  temperature, and returns reply + latency + token usage. */
 export async function runPlaygroundAction(prompt: string, temperature: number): Promise<ChatResult> {
   await requireAdminUser();
-  const cfg = await getAIConfig();
+  const cfg = await resolveAIConfig();
   return runChat({
     prompt: prompt || "Reply with a short hello.",
     temperature,
@@ -59,7 +59,7 @@ export async function runChatAction(
   system: string,
 ): Promise<ChatResult> {
   await requireAdminUser();
-  const cfg = await getAIConfig();
+  const cfg = await resolveAIConfig();
   return runChatMessages({
     messages,
     system: system?.trim() || undefined,
@@ -72,12 +72,15 @@ export async function runChatAction(
 /** Fetch the model ids the configured provider exposes (GET /models). */
 export async function listModelsAction(): Promise<ModelListResult> {
   await requireAdminUser();
-  const cfg = await getAIConfig();
+  const cfg = await resolveAIConfig();
   return listModels(cfg.baseUrl);
 }
 
-/** Effective config: stored override value, falling back to the env defaults. */
-export async function getAIConfig(): Promise<AIConfig> {
+/** Effective config: stored override value, falling back to the env defaults.
+ *  UNEXPORTED — no auth guard, for trusted internal callers only (each of which
+ *  guards itself first). Never expose this directly: it returns the admin's
+ *  system-prompt override and provider settings. */
+async function resolveAIConfig(): Promise<AIConfig> {
   const v = await readConfig();
   const info = aiInfo();
   return {
@@ -87,6 +90,15 @@ export async function getAIConfig(): Promise<AIConfig> {
     baseUrl: v.baseUrl ?? info.baseUrl,
     presets: Array.isArray(v.presets) ? v.presets.filter((p): p is Preset => Boolean(p && typeof p.name === "string" && typeof p.text === "string")) : [],
   };
+}
+
+/** Effective config for the Brain admin UI. Admin-guarded like every other
+ *  exported action here — without the guard, the middleware's presence-only
+ *  dos_admin cookie check would let anyone read the assistant's system-prompt
+ *  override and provider settings via this action. */
+export async function getAIConfig(): Promise<AIConfig> {
+  await requireAdminUser();
+  return resolveAIConfig();
 }
 
 /** Save the current override text as a named preset (upsert by name), merged

@@ -16,7 +16,7 @@
 
 // Bumped to v6: purge any pre-fix PAGES_CACHE that may hold personalised pages.
 const VERSION = "v6";
-const DEPLOY = "338";
+const DEPLOY = "339";
 const STATIC_CACHE = `dailyos-static-${VERSION}`;
 const PAGES_CACHE = `dailyos-pages-${VERSION}`;
 

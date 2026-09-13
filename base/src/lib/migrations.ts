@@ -11,15 +11,22 @@ export interface Migration {
 export const MIGRATIONS: Migration[] = [
   {
     key: "app_config",
-    label: "app_config (announcement + maintenance banner)",
+    label: "app_config (service-role only: announcement, maintenance, AI config)",
     sql: `create table if not exists public.app_config (
   key text primary key,
   value jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 alter table public.app_config enable row level security;
-drop policy if exists "app_config public read" on public.app_config;
-create policy "app_config public read" on public.app_config for select using (true);`,
+-- app_config holds SENSITIVE rows: 'global' carries the maintenance allowlist
+-- (admin/owner email addresses) and 'ai_config' carries the assistant's
+-- system-prompt override + provider settings. It must NEVER be readable with
+-- the public anon key that ships in the client bundle. Every legitimate reader
+-- (middleware, the (app) layout, the maintenance page, hub/pulse/brain admin
+-- tools) uses the service-role client, which bypasses RLS — so NO select policy
+-- is granted here. This DROP removes the old blanket "using (true)" policy from
+-- any environment that ran an earlier version of this migration.
+drop policy if exists "app_config public read" on public.app_config;`,
   },
   {
     key: "admin_audit",
