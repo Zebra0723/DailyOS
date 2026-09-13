@@ -69,6 +69,15 @@ function recompute(data: HomeOSData): HomeOSData {
   return { ...data, alerts: [...manual, ...auto] };
 }
 
+/**
+ * Stamp the blob with the current time so cross-device sync can pick the newest
+ * copy. Applied to every genuine user mutation — NOT to hydration/reconcile
+ * writes, which must preserve the timestamp of the edit they came from.
+ */
+function stampNow(data: HomeOSData): HomeOSData {
+  return { ...data, updatedAt: Date.now() };
+}
+
 function loadFromStorage(key: string): HomeOSData | null {
   try {
     const raw = localStorage.getItem(key);
@@ -177,11 +186,18 @@ export function HomeOSProvider({
       const local = loadFromStorage(keyRef.current) ?? emptyData();
       setData(recompute(local));
 
-      // 2. Cross-device pull (best-effort). If the remote has data, it wins;
-      //    otherwise seed the remote from local so other devices can pick it up.
+      // 2. Cross-device pull (best-effort), reconciled newest-wins. Adopt the
+      //    remote ONLY when it was mutated at least as recently as the local
+      //    copy; otherwise the local copy holds edits made offline (or more
+      //    recently on this device) and must not be clobbered — keep it and
+      //    push it up so other devices converge on it. Legacy blobs with no
+      //    updatedAt count as oldest (0); equal timestamps prefer the remote,
+      //    preserving the old "remote wins" behaviour for never-edited state.
       const remote = await loadRemote<HomeOSData>(SYNC_KEY);
       if (!active) return;
-      if (remote && Array.isArray(remote.subscriptions)) {
+      const localTs = local.updatedAt ?? 0;
+      const remoteTs = remote?.updatedAt ?? 0;
+      if (remote && Array.isArray(remote.subscriptions) && remoteTs >= localTs) {
         remote.settings = { ...DEFAULT_SETTINGS, ...remote.settings };
         if (!Array.isArray(remote.concerns)) remote.concerns = [];
         setData(recompute(remote));
@@ -208,7 +224,7 @@ export function HomeOSProvider({
   }, [data, pushRemote]);
 
   const mutate = React.useCallback((fn: (d: HomeOSData) => HomeOSData) => {
-    setData((prev) => (prev ? recompute(fn(prev)) : prev));
+    setData((prev) => (prev ? stampNow(recompute(fn(prev))) : prev));
   }, []);
 
   // Generic add/update/delete builders for the entity collections.
@@ -385,8 +401,8 @@ export function HomeOSProvider({
         })),
 
       regenerateAlerts: () => mutate((d) => d),
-      resetDemoData: () => setData(recompute(buildDemoData())),
-      clearHomeOSData: () => setData(recompute(emptyData())),
+      resetDemoData: () => setData(stampNow(recompute(buildDemoData()))),
+      clearHomeOSData: () => setData(stampNow(recompute(emptyData()))),
       exportHomeOSJSON: () => JSON.stringify(data ?? emptyData(), null, 2),
       importHomeOSJSON: (json) => {
         try {
@@ -396,7 +412,7 @@ export function HomeOSProvider({
           }
           parsed.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
           if (!Array.isArray(parsed.concerns)) parsed.concerns = [];
-          setData(recompute(parsed));
+          setData(stampNow(recompute(parsed)));
           return { ok: true };
         } catch (e) {
           return { ok: false, error: e instanceof Error ? e.message : "Invalid JSON." };

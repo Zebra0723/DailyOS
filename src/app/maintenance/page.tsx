@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { isAdminUser } from "@/lib/admin-user";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +12,10 @@ export const metadata = { title: "Back soon · DailyOS" };
  */
 export default async function MaintenancePage() {
   const supabase = createClient();
+  // app_config is service-role-read-only (it holds the admin allowlist), so the
+  // config read MUST use the service client — the user client's RLS returns
+  // null. Auth still comes from the user's own session client.
+  const admin = createServiceClient();
   const [
     {
       data: { user },
@@ -19,7 +23,7 @@ export default async function MaintenancePage() {
     cfgRes,
   ] = await Promise.all([
     supabase.auth.getUser(),
-    supabase
+    admin
       .from("app_config")
       .select("value")
       .eq("key", "global")

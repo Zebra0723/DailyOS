@@ -89,50 +89,66 @@ export async function convertReferralForUser(actingUserId: string): Promise<{
     /* referrer may have been deleted — carry on, we can still record */
   }
 
-  // Record / flip the referral. The first time it converts, we send the reward
-  // emails; a second call is idempotent and won't re-email.
+  // Record / flip the referral, ATOMICALLY. Stripe delivers webhooks
+  // at-least-once, so this function can run twice for the same conversion
+  // (a retry, or checkout.session.completed + subscription.created both
+  // firing). The old read-then-write let two concurrent runs both see a
+  // non-converted row and both proceed to issue reward codes → double
+  // rewards. Instead: ensure a row exists (upsert on the unique referred_id,
+  // ignoring a concurrent insert), then flip to converted with a conditional
+  // UPDATE that only matches a not-yet-converted row. Exactly one caller gets
+  // a row back — that caller alone issues the rewards.
   let firstConversion = true;
   try {
-    const { data: existing } = await admin
+    await admin
       .from("referrals")
-      .select("id,status")
-      .eq("referred_id", user.id)
-      .maybeSingle();
-
-    if (existing?.status === "converted") {
-      firstConversion = false;
-    } else if (existing) {
-      await admin
-        .from("referrals")
-        .update({
-          status: "converted",
-          converted_at: new Date().toISOString(),
+      .upsert(
+        {
+          referrer_id: referrerId,
+          referred_id: user.id,
           referred_email: user.email,
-        })
-        .eq("id", existing.id);
-    } else {
-      await admin.from("referrals").insert({
-        referrer_id: referrerId,
-        referred_id: user.id,
-        referred_email: user.email,
+          status: "pending",
+        },
+        { onConflict: "referred_id", ignoreDuplicates: true },
+      );
+
+    const { data: flipped } = await admin
+      .from("referrals")
+      .update({
         status: "converted",
         converted_at: new Date().toISOString(),
-      });
-    }
+        referred_email: user.email,
+      })
+      .eq("referred_id", user.id)
+      .neq("status", "converted")
+      .select("id");
+    firstConversion = Boolean(flipped && flipped.length > 0);
   } catch {
-    // Table not migrated yet — still try to reward.
+    // Table not migrated yet — still try to reward (the reward_codes unique
+    // index is the backstop against a double-issue in this path).
   }
 
   if (!firstConversion) return { ok: true, reason: "already-converted" };
 
   // The referred friend's welcome reward: 10% off, as their own single-use code.
+  // Idempotent — skip if a milestone-0 code was already issued to them, so a
+  // re-run never mints (or re-emails) a second welcome code.
   const friendReward: Reward = { kind: "discount", percent: 10 };
-  const friendCode = await issueRewardCode(admin, {
-    recipientId: user.id,
-    recipientEmail: user.email ?? null,
-    reward: friendReward,
-    milestone: 0,
-  });
+  let friendCode: string | null = null;
+  const { data: friendAlready } = await admin
+    .from("reward_codes")
+    .select("code")
+    .eq("recipient_id", user.id)
+    .eq("milestone", 0)
+    .maybeSingle();
+  if (!friendAlready) {
+    friendCode = await issueRewardCode(admin, {
+      recipientId: user.id,
+      recipientEmail: user.email ?? null,
+      reward: friendReward,
+      milestone: 0,
+    });
+  }
 
   // The referrer's ladder: issue every rung they've now reached but not yet been
   // given. Idempotent — an already-issued rung is skipped.
