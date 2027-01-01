@@ -45,8 +45,8 @@ export default function GlobalError({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f3f8fc",
-          color: "#183040",
+          background: "#f6f7fc",
+          color: "#15172a",
           fontFamily:
             "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
           padding: "24px",
@@ -62,7 +62,7 @@ export default function GlobalError({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #1976a8, #21577d)",
+              background: "linear-gradient(135deg, #7c3aed, #3b82f6)",
               color: "#fff",
               fontSize: 28,
             }}
@@ -72,7 +72,7 @@ export default function GlobalError({
           <h1 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 8px" }}>
             DailyOS hit a snag
           </h1>
-          <p style={{ fontSize: 14, lineHeight: 1.5, color: "#57534e", margin: "0 0 20px" }}>
+          <p style={{ fontSize: 14, lineHeight: 1.5, color: "#6b6e82", margin: "0 0 20px" }}>
             Something went wrong loading the app. A quick reload clears it out and
             usually fixes it for good.
           </p>
@@ -88,7 +88,7 @@ export default function GlobalError({
                 fontSize: 14,
                 fontWeight: 600,
                 color: "#fff",
-                background: "#1976a8",
+                background: "#7c3aed",
                 cursor: "pointer",
               }}
             >
@@ -99,12 +99,12 @@ export default function GlobalError({
               disabled={working}
               style={{
                 appearance: "none",
-                border: "1px solid #d6d3d1",
+                border: "1px solid #e5e7f2",
                 borderRadius: 10,
                 padding: "10px 18px",
                 fontSize: 14,
                 fontWeight: 600,
-                color: "#1c1917",
+                color: "#15172a",
                 background: "transparent",
                 cursor: "pointer",
               }}

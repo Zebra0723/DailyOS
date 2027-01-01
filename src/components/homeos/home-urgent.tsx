@@ -51,9 +51,9 @@ export function HomeUrgent() {
       ) : (
         <div className="space-y-2">
           {open.map((c) => (
-            <Card key={c.id} className="border-amber-200 dark:border-amber-500/20">
+            <Card key={c.id} className="border-warning/30">
               <CardContent className="flex items-center gap-3 p-3.5">
-                <AlertTriangle className="size-4 shrink-0 text-amber-500" />
+                <AlertTriangle className="size-4 shrink-0 text-warning" />
                 <span className="min-w-0 flex-1 text-sm font-medium">{c.text}</span>
                 <Button variant="outline" size="sm" onClick={() => toggleConcern(c.id)}>
                   <Check className="size-4" /> Sorted
@@ -77,7 +77,7 @@ export function HomeUrgent() {
           {done.map((c) => (
             <Card key={c.id}>
               <CardContent className="flex items-center gap-3 p-3.5">
-                <Check className="size-4 shrink-0 text-emerald-500" />
+                <Check className="size-4 shrink-0 text-success" />
                 <span className={cn("min-w-0 flex-1 text-sm line-through opacity-60")}>
                   {c.text}
                 </span>

@@ -218,7 +218,7 @@ export function WorldClock({ userId }: { userId: string }) {
           />
         </div>
         {matches.length > 0 && (
-          <div className="absolute z-10 mt-1 w-full overflow-hidden rounded-xl border bg-card shadow-elevated">
+          <div className="absolute z-10 mt-1 w-full overflow-hidden rounded-2xl glass shadow-elevated animate-scale-in">
             {matches.map((z) => (
               <button
                 key={z.zone}
@@ -416,14 +416,14 @@ function AnalogueWatch({
     <svg viewBox="0 0 200 200" className="w-full max-w-[320px] drop-shadow-xl">
       <defs>
         <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#eef0f2" />
-          <stop offset="0.5" stopColor="#b4bac0" />
-          <stop offset="1" stopColor="#80868e" />
+          <stop offset="0" stopColor="hsl(var(--card))" />
+          <stop offset="0.5" stopColor="hsl(var(--muted))" />
+          <stop offset="1" stopColor="hsl(var(--muted-foreground))" />
         </linearGradient>
         <radialGradient id="dial" cx="0.5" cy="0.42" r="0.8">
-          <stop offset="0" stopColor="#3f72ad" />
-          <stop offset="0.55" stopColor="#1f4880" />
-          <stop offset="1" stopColor="#0c2247" />
+          <stop offset="0" stopColor="hsl(var(--grad-to))" />
+          <stop offset="0.55" stopColor="hsl(var(--grad-via))" />
+          <stop offset="1" stopColor="hsl(var(--grad-from))" />
         </radialGradient>
         <clipPath id="dialClip">
           <circle cx="100" cy="100" r="59" />
@@ -433,18 +433,18 @@ function AnalogueWatch({
       {/* Strap lugs (top & bottom) + crown (right) */}
       <rect x="86" y="16" width="28" height="14" rx="4" fill="url(#steel)" />
       <rect x="86" y="170" width="28" height="14" rx="4" fill="url(#steel)" />
-      <rect x="176" y="94" width="10" height="12" rx="2" fill="url(#steel)" stroke="#6b7178" strokeWidth="0.5" />
+      <rect x="176" y="94" width="10" height="12" rx="2" fill="url(#steel)" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" />
 
       {/* Case + brushed bezel */}
-      <polygon points={octPts(1)} fill="url(#steel)" stroke="#5e636b" strokeWidth="1.5" strokeLinejoin="round" />
-      <polygon points={octPts(0.9)} fill="#0c2247" stroke="#eef0f2" strokeWidth="0.8" strokeLinejoin="round" />
+      <polygon points={octPts(1)} fill="url(#steel)" stroke="hsl(var(--muted-foreground))" strokeWidth="1.5" strokeLinejoin="round" />
+      <polygon points={octPts(0.9)} fill="hsl(var(--primary))" stroke="hsl(var(--card))" strokeWidth="0.8" strokeLinejoin="round" />
 
       {/* Dial */}
       <circle cx="100" cy="100" r="59" fill="url(#dial)" />
 
       {/* Embossed grid texture */}
       <g clipPath="url(#dialClip)">
-        <g stroke="#0c2143" strokeWidth="1.3" opacity="0.55">
+        <g stroke="hsl(var(--grad-from))" strokeWidth="1.3" opacity="0.55">
           {grid.map((p) => (
             <line key={`v${p}`} x1={p} y1="40" x2={p} y2="160" />
           ))}
@@ -452,7 +452,7 @@ function AnalogueWatch({
             <line key={`h${p}`} x1="40" y1={p} x2="160" y2={p} />
           ))}
         </g>
-        <g stroke="#5688c4" strokeWidth="0.6" opacity="0.4">
+        <g stroke="hsl(var(--primary-foreground))" strokeWidth="0.6" opacity="0.4">
           {grid.map((p) => (
             <line key={`vh${p}`} x1={p + 1} y1="40" x2={p + 1} y2="160" />
           ))}
@@ -471,7 +471,7 @@ function AnalogueWatch({
           width="2.4"
           height="6"
           rx="1"
-          fill="#e7eef6"
+          fill="hsl(var(--primary-foreground))"
           transform={`rotate(${a} 100 100)`}
         />
       ))}
@@ -490,7 +490,7 @@ function AnalogueWatch({
             fontSize="9.5"
             fontWeight="700"
             fontFamily="'Arial Rounded MT Bold', Arial, sans-serif"
-            fill="#e7eef6"
+            fill="hsl(var(--primary-foreground))"
           >
             {n}
           </text>
@@ -498,25 +498,25 @@ function AnalogueWatch({
       })}
 
       {/* Date window at 3 o'clock */}
-      <rect x="130" y="93" width="15" height="14" rx="1.5" fill="#f3f5f8" stroke="#9aa0a6" strokeWidth="0.5" />
-      <text x="137.5" y="100.5" textAnchor="middle" dominantBaseline="central" fontSize="9" fontWeight="700" fill="#1b3a66">
+      <rect x="130" y="93" width="15" height="14" rx="1.5" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="0.5" />
+      <text x="137.5" y="100.5" textAnchor="middle" dominantBaseline="central" fontSize="9" fontWeight="700" fill="hsl(var(--card-foreground))">
         {dateNum}
       </text>
 
       {/* Brand + city */}
-      <text x="100" y="76" textAnchor="middle" fill="#eef3f9" fontSize="8" letterSpacing="0.4" fontWeight="700" fontFamily="Georgia, serif">
+      <text x="100" y="76" textAnchor="middle" fill="hsl(var(--primary-foreground))" fontSize="8" letterSpacing="0.4" fontWeight="700" fontFamily="Georgia, serif">
         DailyOS
       </text>
-      <text x="100" y="86" textAnchor="middle" fill="#c6d2e2" fontSize="6" letterSpacing="0.6" fontFamily="Georgia, serif">
+      <text x="100" y="86" textAnchor="middle" fill="hsl(var(--primary-foreground))" fillOpacity={0.7} fontSize="6" letterSpacing="0.6" fontFamily="Georgia, serif">
         {city}
       </text>
 
       {/* Hands */}
-      <rect x="98.2" y="60" width="3.6" height="44" rx="1.8" fill="#f3f7fb" stroke="#9fb4cc" strokeWidth="0.4" transform={`rotate(${hourAngle} 100 100)`} />
-      <rect x="98.8" y="46" width="2.4" height="58" rx="1.2" fill="#f3f7fb" stroke="#9fb4cc" strokeWidth="0.4" transform={`rotate(${minAngle} 100 100)`} />
-      <line x1="100" y1="114" x2="100" y2="46" stroke="#e7eef6" strokeWidth="0.9" transform={`rotate(${secAngle} 100 100)`} />
-      <circle cx="100" cy="100" r="3" fill="#e7eef6" />
-      <circle cx="100" cy="100" r="1.2" fill="#1f4880" />
+      <rect x="98.2" y="60" width="3.6" height="44" rx="1.8" fill="hsl(var(--primary-foreground))" stroke="hsl(var(--primary))" strokeWidth="0.4" transform={`rotate(${hourAngle} 100 100)`} />
+      <rect x="98.8" y="46" width="2.4" height="58" rx="1.2" fill="hsl(var(--primary-foreground))" stroke="hsl(var(--primary))" strokeWidth="0.4" transform={`rotate(${minAngle} 100 100)`} />
+      <line x1="100" y1="114" x2="100" y2="46" stroke="hsl(var(--primary-foreground))" strokeWidth="0.9" transform={`rotate(${secAngle} 100 100)`} />
+      <circle cx="100" cy="100" r="3" fill="hsl(var(--primary-foreground))" />
+      <circle cx="100" cy="100" r="1.2" fill="hsl(var(--primary))" />
     </svg>
   );
 }

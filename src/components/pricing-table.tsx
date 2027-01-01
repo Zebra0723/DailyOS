@@ -39,7 +39,7 @@ export function PricingTable({
         </Cycle>
         <Cycle active={annual} onClick={() => setAnnual(true)}>
           Annual
-          <span className="ml-1.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
+          <span className="ml-1.5 rounded-full bg-success/12 px-1.5 py-0.5 text-[11px] font-semibold text-success">
             Save 5%
           </span>
         </Cycle>
@@ -137,13 +137,13 @@ function PlanCard({
   return (
     <div
       className={cn(
-        "relative flex flex-col rounded-2xl border bg-card p-6 shadow-card",
+        "relative flex flex-col rounded-2xl border bg-card p-6 shadow-card animate-fade-up",
         plan.highlight && "border-2 border-primary shadow-elevated",
-        unlocked && "border-2 border-emerald-400",
+        unlocked && "border-2 border-success",
       )}
     >
       {unlocked ? (
-        <div className="absolute -top-3 left-6 rounded-full bg-emerald-500 px-3 py-1 text-xs font-semibold text-white">
+        <div className="absolute -top-3 left-6 rounded-full bg-success px-3 py-1 text-xs font-semibold text-success-foreground">
           {timeLimited ? "Your plan" : "Your plan · Lifetime"}
         </div>
       ) : (

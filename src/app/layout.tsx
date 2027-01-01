@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, Pacifico } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/toast";
 import { ConfirmProvider } from "@/components/ui/confirm";
@@ -9,16 +9,26 @@ import { MaintenanceNotice } from "@/components/maintenance-notice";
 import { SpotifyPixel } from "@/components/spotify-pixel";
 import { SITE_URL } from "@/lib/site";
 
-// Fraunces: a warm "old-style" serif — the editorial voice of the Almanac UI.
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+// Plus Jakarta Sans: the single geometric-humanist typeface of the "Aurora" UI.
+// Body leans on 400–600; headings on 700–800 (see globals h1–h4). --font-display
+// maps to --font-sans in globals, so one family covers everything. Self-hosted
+// (next/font/local) from the variable latin subset so the build never depends on
+// fetching from Google Fonts at build time.
+const sans = localFont({
+  src: "./fonts/PlusJakartaSans-latin.woff2",
+  variable: "--font-sans",
+  weight: "400 800",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-// Pacifico: a handwritten cursive — used sparingly, e.g. the About-page sign-off.
-const cursive = Pacifico({ subsets: ["latin"], weight: "400", variable: "--font-cursive", display: "swap" });
+// Caveat: a clean handwritten accent — used sparingly (e.g. the About sign-off).
+const cursive = localFont({
+  src: "./fonts/Caveat-latin.woff2",
+  variable: "--font-cursive",
+  weight: "400 700",
+  display: "swap",
+  fallback: ["cursive"],
+});
 
 export const metadata: Metadata = {
   title: "DailyOS — Your life admin, finally handled.",
@@ -76,8 +86,8 @@ export const viewport: Viewport = {
   // indicator ourselves with env(safe-area-inset-*) so nothing is obscured.
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f8fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#121d26" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f7fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0f1c" },
   ],
 };
 
@@ -101,7 +111,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable} ${cursive.variable}`}
+      className={`${sans.variable} ${cursive.variable}`}
       suppressHydrationWarning
     >
       <head>

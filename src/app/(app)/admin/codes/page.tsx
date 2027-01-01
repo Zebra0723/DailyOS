@@ -22,7 +22,7 @@ export default async function AdminCodesPage() {
     <div className="space-y-6">
       <CodesForm stripeReady={ready} />
 
-      <div className="rounded-2xl border bg-card p-5 shadow-card sm:p-6">
+      <div className="animate-fade-in rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6">
         <h2 className="text-sm font-medium">Recent codes</h2>
         {!ready ? (
           <p className="mt-2 text-sm text-muted-foreground">
@@ -47,7 +47,7 @@ export default async function AdminCodesPage() {
               </thead>
               <tbody>
                 {codes.map((c) => (
-                  <tr key={c.id} className="border-t">
+                  <tr key={c.id} className="border-t border-border">
                     <td className="py-2 pr-4 font-mono font-semibold">{c.code}</td>
                     <td className="py-2 pr-4">{c.discount}</td>
                     <td className="py-2 pr-4 text-muted-foreground">{c.duration}</td>
@@ -59,7 +59,7 @@ export default async function AdminCodesPage() {
                       <span
                         className={
                           c.active
-                            ? "rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"
+                            ? "rounded-full bg-success/12 px-2 py-0.5 text-xs font-medium text-success"
                             : "rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground"
                         }
                       >

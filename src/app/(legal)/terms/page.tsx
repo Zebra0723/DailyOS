@@ -3,7 +3,7 @@ export const metadata = { title: "Terms of Service · DailyOS" };
 export default function TermsPage() {
   return (
     <>
-      <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+      <div className="animate-fade-in rounded-2xl border border-warning/30 bg-warning/15 p-4 text-sm text-warning-foreground">
         <strong>Draft — pending legal review.</strong> These terms reflect how
         DailyOS works today and follow UK consumer and e-commerce structure. They
         should still be reviewed by a UK solicitor before launch, and updated if

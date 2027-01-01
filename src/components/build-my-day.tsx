@@ -100,14 +100,14 @@ const PACES: { key: Pace; label: string; hint: string }[] = [
 ];
 
 const BLOCK_STYLE: Record<BlockType, { icon: React.ComponentType<{ className?: string }>; dot: string; chip: string }> = {
-  fixed: { icon: CalendarClock, dot: "bg-stone-500", chip: "text-stone-600 dark:text-stone-400" },
+  fixed: { icon: CalendarClock, dot: "bg-muted-foreground", chip: "text-muted-foreground" },
   focus: { icon: Target, dot: "bg-primary", chip: "text-primary" },
   admin: { icon: Target, dot: "bg-primary", chip: "text-primary" },
-  break: { icon: Coffee, dot: "bg-amber-500", chip: "text-amber-600 dark:text-amber-400" },
-  meal: { icon: Utensils, dot: "bg-orange-500", chip: "text-orange-600 dark:text-orange-400" },
-  wellbeing: { icon: Wind, dot: "bg-emerald-500", chip: "text-emerald-600 dark:text-emerald-400" },
+  break: { icon: Coffee, dot: "bg-warning", chip: "text-warning" },
+  meal: { icon: Utensils, dot: "bg-warning", chip: "text-warning" },
+  wellbeing: { icon: Wind, dot: "bg-success", chip: "text-success" },
   buffer: { icon: Circle, dot: "bg-muted-foreground/40", chip: "text-muted-foreground" },
-  travel: { icon: MapPin, dot: "bg-sky-500", chip: "text-sky-600 dark:text-sky-400" },
+  travel: { icon: MapPin, dot: "bg-primary", chip: "text-primary" },
 };
 
 const BLOCK_TYPES: BlockType[] = [
@@ -311,7 +311,7 @@ export function BuildMyDay() {
       />
 
       {!plan ? (
-        <Card>
+        <Card className="animate-fade-in">
           <CardContent className="space-y-6 pt-6">
             {/* Hours */}
             <div className="grid grid-cols-2 gap-3">
@@ -497,7 +497,7 @@ export function BuildMyDay() {
                 className="flex w-full items-center justify-between"
               >
                 <span className="inline-flex items-center gap-2 text-sm font-medium">
-                  <MapPin className="size-4 text-sky-500" /> Getting somewhere today?
+                  <MapPin className="size-4 text-primary" /> Getting somewhere today?
                 </span>
                 <span
                   className={cn(
@@ -507,7 +507,7 @@ export function BuildMyDay() {
                 >
                   <span
                     className={cn(
-                      "absolute top-0.5 size-4 rounded-full bg-white transition-all",
+                      "absolute top-0.5 size-4 rounded-full bg-background transition-all",
                       travelOn ? "left-[18px]" : "left-0.5",
                     )}
                   />
@@ -622,7 +622,7 @@ export function BuildMyDay() {
           </CardContent>
         </Card>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-4 animate-fade-in">
           <Card className="border-primary/20 bg-accent/30">
             <CardContent className="pt-5">
               <div className="flex items-start justify-between gap-3">
@@ -647,7 +647,7 @@ export function BuildMyDay() {
                         <p className="text-[11px] text-muted-foreground">focus blocks</p>
                       </div>
                       <div className="rounded-lg border bg-card p-2.5 text-center">
-                        <p className="text-lg font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
+                        <p className="text-lg font-bold tracking-tight text-success">
                           {fmtDuration(s.restMin)}
                         </p>
                         <p className="text-[11px] text-muted-foreground">rest &amp; breaks</p>
@@ -664,11 +664,11 @@ export function BuildMyDay() {
           </Card>
 
           {(plan.leaveBy || plan.wakeUp) && (
-            <Card className="border-sky-300 bg-sky-50/60 dark:border-sky-500/30 dark:bg-sky-500/10">
+            <Card className="border-primary/30 bg-primary/10">
               <CardContent className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-5">
                 {plan.wakeUp && (
                   <div className="flex items-center gap-2">
-                    <Bed className="size-5 text-sky-600 dark:text-sky-400" />
+                    <Bed className="size-5 text-primary" />
                     <div>
                       <p className="text-lg font-bold tracking-tight">{plan.wakeUp}</p>
                       <p className="text-[11px] text-muted-foreground">wake up</p>
@@ -677,7 +677,7 @@ export function BuildMyDay() {
                 )}
                 {plan.leaveBy && (
                   <div className="flex items-center gap-2">
-                    <MapPin className="size-5 text-sky-600 dark:text-sky-400" />
+                    <MapPin className="size-5 text-primary" />
                     <div>
                       <p className="text-lg font-bold tracking-tight">{plan.leaveBy}</p>
                       <p className="text-[11px] text-muted-foreground">leave by</p>
@@ -748,7 +748,7 @@ export function BuildMyDay() {
                             onChange={(e) =>
                               patchBlock(i, { type: e.target.value as BlockType })
                             }
-                            className="h-9 flex-1 rounded-md border border-input bg-background px-2 text-sm"
+                            className="h-9 flex-1 rounded-lg border border-input bg-background px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                           >
                             {BLOCK_TYPES.map((t) => (
                               <option key={t} value={t}>

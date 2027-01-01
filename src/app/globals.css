@@ -2,73 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================================
+   DailyOS — "Aurora" design system.
+   Airy light surfaces, a violet→blue gradient accent, glassy panels, soft cool
+   shadows and calm motion. Everything is token-driven (HSL CSS variables) so the
+   whole app — light and dark — follows from the values below.
+   ========================================================================== */
+
 @layer base {
   :root {
-    /* Ocean Blue — DailyOS brand palette. */
-    --background: 210 44% 97%;
-    --foreground: 210 28% 13%;
+    --background: 228 44% 98%;
+    --foreground: 230 32% 12%;
 
-    --card: 210 42% 99%;
-    --card-foreground: 210 28% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 230 32% 12%;
 
-    --popover: 210 42% 99%;
-    --popover-foreground: 210 28% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 32% 12%;
 
-    --primary: 205 76% 41%;
+    /* Violet-indigo — the solid anchor of the gradient accent. */
+    --primary: 252 76% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 27% 91%;
-    --secondary-foreground: 210 29% 17%;
+    --secondary: 234 52% 96%;
+    --secondary-foreground: 232 22% 28%;
 
-    --muted: 210 24% 93%;
-    --muted-foreground: 210 13% 39%;
+    --muted: 230 38% 95%;
+    --muted-foreground: 231 11% 46%;
 
-    --accent: 188 45% 89%;
-    --accent-foreground: 205 58% 31%;
+    --accent: 250 86% 96%;
+    --accent-foreground: 256 58% 52%;
 
-    --destructive: 4 66% 47%;
+    --destructive: 358 72% 58%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 23% 83%;
-    --input: 210 23% 79%;
-    --ring: 205 76% 41%;
+    --success: 158 64% 40%;
+    --success-foreground: 0 0% 100%;
 
-    --logo-start: #1976a8;
-    --logo-end: #21577d;
+    --warning: 35 92% 52%;
+    --warning-foreground: 36 45% 14%;
 
-    --radius: 0.875rem;
+    --border: 231 34% 92%;
+    --input: 231 40% 90%;
+    --ring: 252 76% 62%;
+
+    /* Gradient accent stops (violet → blue) used by .bg-gradient-primary etc. */
+    --grad-from: 262 83% 58%;
+    --grad-via: 248 79% 62%;
+    --grad-to: 217 91% 60%;
+
+    --logo-start: #7c3aed;
+    --logo-end: #3b82f6;
+
+    /* One typeface throughout (Plus Jakarta Sans); headings just lean heavier
+       and tighter (see the h1–h4 rule). Kept as its own var so a future display
+       face can be swapped in without touching markup. */
+    --font-display: var(--font-sans);
+
+    --radius: 0.9rem;
+
+    /* Shared easing — an expo-out curve for calm, decisive motion. */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .dark {
-    --background: 210 20% 8%;
-    --foreground: 210 22% 93%;
+    --background: 234 40% 9%;
+    --foreground: 230 30% 92%;
 
-    --card: 210 18% 12%;
-    --card-foreground: 210 22% 93%;
+    --card: 231 28% 13%;
+    --card-foreground: 230 30% 92%;
 
-    --popover: 210 18% 12%;
-    --popover-foreground: 210 22% 93%;
+    --popover: 231 28% 13%;
+    --popover-foreground: 230 30% 92%;
 
-    --primary: 205 76% 63%;
-    --primary-foreground: 210 28% 8%;
+    --primary: 252 100% 76%;
+    --primary-foreground: 252 45% 12%;
 
-    --secondary: 210 15% 18%;
-    --secondary-foreground: 210 22% 93%;
+    --secondary: 231 20% 20%;
+    --secondary-foreground: 230 30% 92%;
 
-    --muted: 210 15% 18%;
-    --muted-foreground: 210 14% 65%;
+    --muted: 231 20% 18%;
+    --muted-foreground: 231 14% 67%;
 
-    --accent: 188 31% 22%;
-    --accent-foreground: 188 60% 80%;
+    --accent: 252 42% 26%;
+    --accent-foreground: 252 92% 86%;
 
-    --destructive: 4 60% 46%;
-    --destructive-foreground: 210 22% 93%;
+    --destructive: 358 64% 56%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 210 15% 23%;
-    --input: 210 15% 25%;
-    --ring: 205 76% 63%;
+    --success: 158 58% 48%;
+    --success-foreground: 160 40% 10%;
+
+    --warning: 35 90% 60%;
+    --warning-foreground: 36 45% 12%;
+
+    --border: 231 20% 22%;
+    --input: 231 20% 26%;
+    --ring: 252 100% 76%;
+
+    --grad-from: 262 86% 70%;
+    --grad-via: 248 90% 72%;
+    --grad-to: 213 94% 68%;
+
+    --logo-start: #a78bfa;
+    --logo-end: #60a5fa;
   }
-
 }
 
 @layer base {
@@ -77,13 +115,13 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    font-feature-settings: "cv11" 1, "ss01" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  /* Never let the page scroll sideways. A stray wide element (e.g. long
-     un-truncated text) must be clipped, not turn the whole app into a
-     horizontally-draggable canvas. `clip` (not `hidden`) leaves vertical
-     scrolling and sticky headers working. */
+  /* Never let the page scroll sideways. A stray wide element is clipped, not
+     allowed to turn the whole app into a horizontally-draggable canvas. `clip`
+     (not `hidden`) keeps vertical scrolling and sticky headers working. */
   html,
   body {
     overflow-x: clip;
@@ -94,21 +132,114 @@
   h3,
   h4 {
     @apply font-display;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.021em;
+    font-weight: 700;
+  }
+  /* Calm, consistent text selection in the brand accent. */
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+    color: inherit;
+  }
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  /* Slim, unobtrusive scrollbars that match the surface. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
   }
 }
 
 @layer components {
-  /* Soft, diffuse shadows for that calm, premium, floating-surface feel. */
+  /* ── Soft, cool, diffuse shadows — the calm "floating surface" feel. ── */
   .shadow-card {
     box-shadow:
-      0 1px 2px 0 rgb(15 23 42 / 0.06),
-      0 1px 1px 0 rgb(15 23 42 / 0.04);
+      0 1px 2px -1px hsl(231 40% 30% / 0.08),
+      0 4px 16px -8px hsl(231 40% 30% / 0.12);
   }
   .shadow-elevated {
     box-shadow:
-      0 4px 14px -3px rgb(15 23 42 / 0.12),
-      0 2px 4px -2px rgb(15 23 42 / 0.06);
+      0 2px 6px -2px hsl(231 40% 30% / 0.1),
+      0 14px 40px -14px hsl(252 60% 45% / 0.28);
+  }
+  .dark .shadow-card {
+    box-shadow:
+      0 1px 2px -1px hsl(240 60% 3% / 0.5),
+      0 6px 20px -10px hsl(240 60% 3% / 0.6);
+  }
+  .dark .shadow-elevated {
+    box-shadow:
+      0 2px 8px -2px hsl(240 60% 3% / 0.5),
+      0 18px 48px -16px hsl(252 80% 8% / 0.7);
+  }
+
+  /* ── Frosted glass panel. Translucent surface over a blurred backdrop. ── */
+  .glass {
+    background-color: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid hsl(var(--border) / 0.7);
+  }
+  .glass-strong {
+    background-color: hsl(var(--card) / 0.88);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+
+  /* ── The gradient accent. ── */
+  .bg-gradient-primary {
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--grad-from)),
+      hsl(var(--grad-via)),
+      hsl(var(--grad-to))
+    );
+  }
+  .text-gradient {
+    background-image: linear-gradient(
+      120deg,
+      hsl(var(--grad-from)),
+      hsl(var(--grad-to))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* A 1px gradient hairline/ring, e.g. on feature cards and the active avatar. */
+  .ring-gradient {
+    position: relative;
+  }
+  .ring-gradient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(var(--grad-from)), hsl(var(--grad-to)));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
   }
 }
 
@@ -128,11 +259,11 @@
   .h-safe-bottom {
     height: env(safe-area-inset-bottom);
   }
-  /* The mobile bottom nav's own height (content) + the home-indicator inset.
-     Content areas pad by this so nothing hides behind the bar. */
+  /* The mobile bottom nav's own height (content) + the home-indicator inset. */
   .pb-bottomnav {
     padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
   }
+
   /* Nudges finale: a tick-carrying racecar drives slowly across the screen. */
   @keyframes drive {
     from {
@@ -146,12 +277,42 @@
     animation: drive 7s linear forwards;
   }
 
-  /* subtle dotted grid for hero / empty states */
+  /* Subtle dotted grid for hero / empty states. */
   .bg-grid {
-    background-image: radial-gradient(
-      hsl(var(--border)) 1px,
-      transparent 1px
-    );
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
     background-size: 22px 22px;
+  }
+
+  /* Aurora wash — a soft, colourful ambient backdrop for heroes & empty states. */
+  .bg-aurora {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(40rem 22rem at 12% -8%, hsl(var(--grad-from) / 0.18), transparent 60%),
+      radial-gradient(38rem 22rem at 100% 0%, hsl(var(--grad-to) / 0.16), transparent 60%),
+      radial-gradient(34rem 24rem at 60% 110%, hsl(var(--grad-via) / 0.12), transparent 60%);
+  }
+
+  /* Shimmer sweep for skeleton/loading placeholders. */
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  .animate-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .animate-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--foreground) / 0.06),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
   }
 }

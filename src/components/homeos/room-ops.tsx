@@ -134,7 +134,7 @@ export function RoomOps() {
 
   if (items.length === 0) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6 animate-fade-in">
         <Header />
         <HomeEmpty message="No room items yet. Add furniture, returns, and setup tasks to start planning your home." />
       </div>
@@ -146,7 +146,7 @@ export function RoomOps() {
   const returnsSoon = items.filter(returnSoon).length;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fade-in">
       <Header />
 
       {/* Top-line stats */}
@@ -385,19 +385,19 @@ function RoomCard({ room, items }: { room: Room; items: RoomItem[] }) {
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-emerald-500 transition-all"
+              className="h-full rounded-full bg-success transition-all"
               style={{ width: `${c.percentage}%` }}
             />
           </div>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
             <span>
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="font-medium text-success">
                 {c.complete}
               </span>{" "}
               complete
             </span>
             <span>
-              <span className="font-medium text-amber-600 dark:text-amber-400">
+              <span className="font-medium text-warning">
                 {c.inProgress}
               </span>{" "}
               in progress
@@ -409,7 +409,7 @@ function RoomCard({ room, items }: { room: Room; items: RoomItem[] }) {
         </div>
 
         {returnsSoon > 0 && (
-          <div className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-destructive">
             <RotateCcw className="size-3.5" />
             {returnsSoon} return deadline{returnsSoon > 1 ? "s" : ""} soon
           </div>
@@ -468,7 +468,7 @@ function ItemCard({ item, onClick }: { item: RoomItem; onClick: () => void }) {
   return (
     <Card
       onClick={onClick}
-      className="cursor-pointer transition-colors hover:bg-accent/40"
+      className="cursor-pointer transition hover:-translate-y-0.5 hover:bg-accent/40 hover:shadow-elevated"
     >
       <CardContent className="space-y-2 p-4">
         <div className="flex items-start justify-between gap-2">
@@ -501,7 +501,7 @@ function ItemCard({ item, onClick }: { item: RoomItem; onClick: () => void }) {
               className={cn(
                 "font-medium",
                 soon
-                  ? "text-red-600 dark:text-red-400"
+                  ? "text-destructive"
                   : "text-muted-foreground",
               )}
             >
@@ -634,7 +634,7 @@ function ItemDrawer({
             label="Return deadline"
             value={
               item.returnDeadline ? (
-                <span className={soon ? "text-red-600 dark:text-red-400" : undefined}>
+                <span className={soon ? "text-destructive" : undefined}>
                   {formatDate(item.returnDeadline)} ({relativeLabel(item.returnDeadline)})
                 </span>
               ) : undefined

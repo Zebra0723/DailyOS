@@ -26,7 +26,7 @@ export function OfflineBanner() {
   if (!offline) return null;
 
   return (
-    <div className="flex items-center justify-center gap-2 bg-amber-500/15 px-4 py-1.5 text-center text-xs font-medium text-amber-800 dark:text-amber-300">
+    <div className="flex animate-fade-in items-center justify-center gap-2 bg-warning/15 px-4 py-1.5 text-center text-xs font-medium text-warning-foreground">
       <WifiOff className="size-3.5 shrink-0" />
       You&apos;re offline — you can still browse what&apos;s loaded; changes
       won&apos;t save until you reconnect.

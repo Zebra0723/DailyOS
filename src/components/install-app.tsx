@@ -71,7 +71,7 @@ export function InstallApp() {
   if (standalone || installed) {
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+        <CheckCircle2 className="size-4 text-success" />
         DailyOS is installed on this device.
       </p>
     );
@@ -157,7 +157,7 @@ function Steps({ items }: { items: React.ReactNode[] }) {
     <ol className="space-y-2.5 text-left text-sm">
       {items.map((item, i) => (
         <li key={i} className="flex items-center gap-3">
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold">
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary/10 text-primary text-xs font-semibold">
             {i + 1}
           </span>
           <span>{item}</span>

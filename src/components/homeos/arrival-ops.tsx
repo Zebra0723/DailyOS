@@ -90,7 +90,7 @@ function ArrivalCard({
   return (
     <Card
       onClick={onClick}
-      className="cursor-pointer transition-colors hover:bg-accent/40"
+      className="cursor-pointer transition hover:-translate-y-0.5 hover:bg-accent/40 hover:shadow-elevated"
     >
       <CardContent className="flex flex-col gap-2 p-4">
         <div className="flex items-start justify-between gap-3">
@@ -132,9 +132,9 @@ function ArrivalCard({
             className={cn(
               "gap-1",
               PRIORITY_TONE[arrival.priority] === "red" &&
-                "text-red-600 dark:text-red-400",
+                "text-destructive",
               PRIORITY_TONE[arrival.priority] === "amber" &&
-                "text-amber-600 dark:text-amber-400",
+                "text-warning",
             )}
           >
             {arrival.priority}
@@ -512,7 +512,7 @@ export function ArrivalOps() {
 
   if (arrivals.length === 0) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6 animate-fade-in">
         <Header />
         <HomeEmpty message="No arrivals today. The front door is peaceful." />
       </div>
@@ -520,7 +520,7 @@ export function ArrivalOps() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fade-in">
       <Header />
 
       {/* Stats */}

@@ -151,7 +151,7 @@ export function InterestsManager({ userId }: { userId: string }) {
       />
 
       {/* Add */}
-      <Card className="mb-5">
+      <Card className="mb-5 animate-fade-in">
         <CardContent className="pt-5">
           <div className="flex items-center gap-2">
             <Input
@@ -238,7 +238,7 @@ export function InterestsManager({ userId }: { userId: string }) {
                               {label}
                             </span>
                           ) : (
-                            <Lightbulb className="mt-0.5 size-4 shrink-0 text-amber-500" />
+                            <Lightbulb className="mt-0.5 size-4 shrink-0 text-warning" />
                           )}
                           <span className="flex-1">{text}</span>
                         </li>

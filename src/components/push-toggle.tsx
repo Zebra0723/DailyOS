@@ -167,8 +167,8 @@ export function PushToggle() {
   if (on) {
     return (
       <div className="space-y-3">
-        <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm">
-          <Check className="size-4 text-emerald-600 dark:text-emerald-400" />
+        <div className="flex animate-pop items-center gap-2 rounded-lg border border-success/30 bg-success/12 px-3 py-2 text-sm">
+          <Check className="size-4 text-success" />
           <span className="font-medium">Notifications are on for this device.</span>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -28,10 +28,10 @@ export function NeedsReviewWidget() {
   if (items.length === 0) return <Card><CardContent className="py-6 text-center text-sm text-muted-foreground">Nothing to review right now.</CardContent></Card>;
 
   return (
-    <Card className="border-amber-200 bg-amber-50/60 dark:border-amber-500/20 dark:bg-amber-500/5">
+    <Card className="animate-fade-in border-warning/30 bg-warning/10">
       <CardContent className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="grid size-10 place-items-center rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-500/15">
+          <div className="grid size-10 place-items-center rounded-xl bg-warning/15 text-warning">
             <AlertTriangle className="size-5" />
           </div>
           <div>

@@ -23,12 +23,12 @@ interface StoredPlan {
 }
 
 const TYPE_DOT: Record<string, string> = {
-  fixed: "bg-blue-500",
+  fixed: "bg-primary",
   focus: "bg-primary",
-  admin: "bg-amber-500",
-  break: "bg-emerald-500",
-  meal: "bg-orange-400",
-  wellbeing: "bg-pink-500",
+  admin: "bg-warning",
+  break: "bg-success",
+  meal: "bg-warning",
+  wellbeing: "bg-primary/60",
   buffer: "bg-muted-foreground/40",
 };
 

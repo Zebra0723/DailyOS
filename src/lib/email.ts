@@ -29,20 +29,20 @@ export async function sendAdminCodeAlert(opts: {
   const to = process.env.ADMIN_EMAIL;
   if (!to) return { ok: false, skipped: true };
   const html = `
-  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1c1a17">
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#15172a">
     <h1 style="font-size:20px;margin:0 0 12px">Admin code used on DailyOS</h1>
-    <p style="font-size:15px;line-height:1.5;color:#5b544b;margin:0 0 16px">
+    <p style="font-size:15px;line-height:1.5;color:#6b6e82;margin:0 0 16px">
       The admin code was just entered on this account:
     </p>
-    <div style="border:1px solid #e6ddd0;border-radius:12px;padding:14px 16px;background:#faf6f0;font-size:14px">
+    <div style="border:1px solid #e5e7f2;border-radius:12px;padding:14px 16px;background:#f6f7fc;font-size:14px">
       <div><strong>Email:</strong> ${opts.userEmail}</div>
-      <div style="color:#8a8175;margin-top:4px"><strong>Account ID:</strong> ${opts.userId}</div>
+      <div style="color:#6b6e82;margin-top:4px"><strong>Account ID:</strong> ${opts.userId}</div>
     </div>
-    <p style="font-size:14px;line-height:1.5;color:#5b544b;margin:16px 0 0">
+    <p style="font-size:14px;line-height:1.5;color:#6b6e82;margin:16px 0 0">
       If that wasn't expected, you can suspend the account. You'll be asked to
       confirm on the next screen — nothing happens just from opening the link.
     </p>
-    <a href="${opts.suspendUrl}" style="display:inline-block;margin-top:18px;background:#c0392b;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 20px;border-radius:10px">
+    <a href="${opts.suspendUrl}" style="display:inline-block;margin-top:18px;background:#e5484d;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 20px;border-radius:10px">
       Suspend this account
     </a>
   </div>`;
@@ -96,19 +96,19 @@ function rewardEmail(opts: {
   code: string;
 }): string {
   return `
-  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1c1a17">
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#15172a">
     <h1 style="font-size:20px;margin:0 0 12px">${opts.heading}</h1>
-    <p style="font-size:15px;line-height:1.5;color:#5b544b;margin:0 0 20px">${opts.intro}</p>
-    <div style="border:1px dashed #c9beb0;border-radius:12px;padding:18px;text-align:center;background:#faf6f0">
-      <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8175">${opts.rewardLabel}</div>
+    <p style="font-size:15px;line-height:1.5;color:#6b6e82;margin:0 0 20px">${opts.intro}</p>
+    <div style="border:1px dashed #e5e7f2;border-radius:12px;padding:18px;text-align:center;background:#f6f7fc">
+      <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b6e82">${opts.rewardLabel}</div>
       <div style="font-size:24px;font-weight:700;letter-spacing:.05em;margin-top:6px">${opts.code}</div>
     </div>
-    <p style="font-size:14px;line-height:1.5;color:#5b544b;margin:20px 0 0">
+    <p style="font-size:14px;line-height:1.5;color:#6b6e82;margin:20px 0 0">
       Redeem it on the Subscriptions page — in DailyOS, that's the top nav →
       Account → Subscription. It's your own one-time code, so keep it to yourself.
       Codes expire two months after they're issued.
     </p>
-    <a href="${SITE_URL}/subscriptions" style="display:inline-block;margin-top:20px;background:#b4633a;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 20px;border-radius:10px">
+    <a href="${SITE_URL}/subscriptions" style="display:inline-block;margin-top:20px;background:linear-gradient(135deg,#7c3aed,#3b82f6);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 20px;border-radius:10px">
       Redeem in DailyOS
     </a>
   </div>`;

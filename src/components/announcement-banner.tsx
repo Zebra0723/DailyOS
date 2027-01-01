@@ -20,12 +20,7 @@ export function AnnouncementBanner({ text }: { text: string }) {
   }, [text]);
   if (hidden || !text) return null;
   return (
-    <div
-      className="relative overflow-hidden"
-      style={{
-        background: "linear-gradient(135deg, #1976a8 0%, #21577d 60%, #153d5e 100%)",
-      }}
-    >
+    <div className="bg-gradient-primary relative overflow-hidden animate-fade-in">
       {/* Decorative circles */}
       <div
         className="pointer-events-none absolute -left-8 -top-8 size-32 rounded-full opacity-[0.12]"

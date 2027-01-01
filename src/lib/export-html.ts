@@ -160,8 +160,8 @@ export function buildExportHtml(data: ExportData): string {
 <title>DailyOS export · ${esc(exportedOn)}</title>
 <style>
   :root {
-    --bg: #f3f8fc; --card: #fafcfe; --ink: #183040; --muted: #5c7080;
-    --primary: #1976a8; --accent: #e4f0f8; --line: #c8dce8;
+    --bg: #f6f7fc; --card: #ffffff; --ink: #15172a; --muted: #6b6e82;
+    --primary: #7c3aed; --accent: rgba(124, 58, 237, 0.1); --line: #e5e7f2;
   }
   * { box-sizing: border-box; }
   body {
@@ -174,7 +174,7 @@ export function buildExportHtml(data: ExportData): string {
   .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
   .brand .dot {
     width: 26px; height: 26px; border-radius: 8px;
-    background: linear-gradient(135deg, #1976a8, #21577d);
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
     display: inline-block;
   }
   header {

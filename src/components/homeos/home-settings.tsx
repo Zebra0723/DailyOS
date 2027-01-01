@@ -250,7 +250,7 @@ export function HomeSettings() {
       title="HomeOS Settings"
       description="Configure your home profile, alerts, warning thresholds, and data."
     >
-      <div className="space-y-6">
+      <div className="space-y-6 animate-fade-in">
         {/* Home Profile */}
         <Card>
           <CardHeader>
@@ -293,7 +293,7 @@ export function HomeSettings() {
             <div className="flex items-center gap-3">
               <Button onClick={saveProfile}>Save profile</Button>
               {profileSaved && (
-                <span className="flex items-center gap-1 text-sm text-emerald-600 dark:text-emerald-400">
+                <span className="flex items-center gap-1 text-sm text-success animate-pop">
                   <Check className="size-4" /> Saved
                 </span>
               )}
@@ -414,12 +414,12 @@ export function HomeSettings() {
                   Import
                 </Button>
                 {importResult?.ok && (
-                  <span className="flex items-center gap-1 text-sm text-emerald-600 dark:text-emerald-400">
+                  <span className="flex items-center gap-1 text-sm text-success animate-pop">
                     <Check className="size-4" /> Imported successfully
                   </span>
                 )}
                 {importResult && !importResult.ok && (
-                  <span className="text-sm text-red-600 dark:text-red-400">
+                  <span className="text-sm text-destructive">
                     {importResult.error ?? "Import failed."}
                   </span>
                 )}

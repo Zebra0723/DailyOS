@@ -111,7 +111,7 @@ export function MicroJournalWidget({ userId }: { userId?: string }) {
         <CardTitle className="flex items-center gap-2 text-base">
           <BookOpen className="size-4 text-primary" /> One Line a Day
           {streak > 0 && (
-            <span className="ml-auto flex items-center gap-1 text-xs font-normal text-orange-500">
+            <span className="ml-auto flex items-center gap-1 text-xs font-normal text-warning">
               <Flame className="size-3" /> {streak}
             </span>
           )}

@@ -160,7 +160,7 @@ export function CalendarView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Button
@@ -247,7 +247,7 @@ export function CalendarView({
                             key={e.id}
                             className={cn(
                               "size-1.5 rounded-full",
-                              e.source === "home" ? "bg-amber-500" : "bg-primary",
+                              e.source === "home" ? "bg-warning" : "bg-primary",
                             )}
                           />
                         ))}
@@ -263,9 +263,9 @@ export function CalendarView({
                             openDisp(e);
                           }}
                           className={cn(
-                            "block w-full truncate rounded px-1.5 py-0.5 text-left text-[11px] font-medium",
+                            "block w-full truncate rounded-md px-1.5 py-0.5 text-left text-[11px] font-medium transition-colors",
                             e.source === "home"
-                              ? "bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-300"
+                              ? "bg-warning/15 text-warning-foreground hover:bg-warning/25"
                               : "bg-primary/10 text-primary hover:bg-primary/20",
                           )}
                         >
@@ -303,14 +303,14 @@ export function CalendarView({
               <button
                 key={e.id}
                 onClick={() => openDisp(e)}
-                className="flex items-center gap-4 rounded-xl border bg-card p-3 text-left transition-colors hover:bg-accent/40"
+                className="flex items-center gap-4 rounded-2xl border border-border bg-card p-3 text-left shadow-card transition hover:-translate-y-0.5 hover:bg-accent/40 hover:shadow-elevated"
               >
                 <div
                   className={cn(
-                    "grid size-10 shrink-0 place-items-center rounded-lg",
+                    "grid size-10 shrink-0 place-items-center rounded-xl",
                     e.source === "home"
-                      ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                      : "bg-accent text-accent-foreground",
+                      ? "bg-warning/15 text-warning-foreground"
+                      : "bg-primary/10 text-primary",
                   )}
                 >
                   {e.source === "home" ? (
@@ -413,11 +413,11 @@ function DaySheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40 backdrop-blur-sm sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40 backdrop-blur-sm animate-fade-in sm:items-center"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[80vh] w-full flex-col rounded-t-3xl bg-card shadow-elevated sm:max-w-md sm:rounded-3xl"
+        className="flex max-h-[80vh] w-full flex-col rounded-t-3xl glass-strong shadow-elevated animate-scale-in sm:max-w-md sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header: date + Add Event (top-right) */}
@@ -468,14 +468,14 @@ function DaySheet({
                 <button
                   key={e.id}
                   onClick={() => onOpenEvent(e)}
-                  className="flex w-full items-center gap-4 rounded-xl border bg-card p-3 text-left transition-colors hover:bg-accent/40"
+                  className="flex w-full items-center gap-4 rounded-2xl border border-border bg-card p-3 text-left transition-colors hover:bg-accent/40"
                 >
                   <div
                     className={cn(
-                      "grid size-10 shrink-0 place-items-center rounded-lg",
+                      "grid size-10 shrink-0 place-items-center rounded-xl",
                       e.source === "home"
-                        ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                        : "bg-accent text-accent-foreground",
+                        ? "bg-warning/15 text-warning-foreground"
+                        : "bg-primary/10 text-primary",
                     )}
                   >
                     {e.source === "home" ? (

@@ -112,7 +112,7 @@ export default function LandingPage() {
           }}
         />
         <div className="container relative grid gap-12 py-24 md:py-32">
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-3xl text-center animate-fade-up">
             <div className="mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3.5 py-1.5 text-sm font-medium text-primary shadow-card">
               <Sparkles className="size-4" />
               Now open — become a founding member
@@ -120,7 +120,7 @@ export default function LandingPage() {
             <h1 className="text-balance text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">
               Your life admin,
               <br className="hidden sm:block" />{" "}
-              <span className="bg-gradient-to-r from-primary to-[#9adbdc] bg-clip-text text-transparent">
+              <span className="text-gradient">
                 finally handled.
               </span>
             </h1>
@@ -130,7 +130,7 @@ export default function LandingPage() {
               calendar events and a searchable vault.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button size="lg" asChild className="h-12 px-7 text-base shadow-elevated">
+              <Button size="lg" variant="gradient" asChild className="h-12 px-7 text-base shadow-elevated">
                 <Link href="/signup">
                   Get started free
                   <ArrowRight className="size-4" />
@@ -174,7 +174,7 @@ export default function LandingPage() {
             {steps.map((s, i) => (
               <div
                 key={s.title}
-                className="rounded-xl border bg-card p-6 shadow-sm"
+                className="rounded-2xl border bg-card p-6 shadow-card"
               >
                 <div className="mb-4 grid size-10 place-items-center rounded-lg bg-accent text-accent-foreground">
                   <s.icon className="size-5" />
@@ -205,7 +205,7 @@ export default function LandingPage() {
             {useCases.map((u) => (
               <div
                 key={u.from}
-                className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-sm"
+                className="flex items-center gap-4 rounded-2xl border bg-card p-4 shadow-card"
               >
                 <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground">
                   <u.icon className="size-5" />
@@ -266,7 +266,7 @@ export default function LandingPage() {
       {/* Privacy strip */}
       <section className="py-16">
         <div className="container">
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border bg-card p-8 text-center shadow-sm">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border bg-card p-8 text-center shadow-card">
             <div className="grid size-12 place-items-center rounded-xl bg-accent text-accent-foreground">
               <Lock className="size-6" />
             </div>

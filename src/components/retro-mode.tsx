@@ -101,14 +101,7 @@ function RetroFloatingButton({ onExit }: { onExit: () => void }) {
   return (
     <button
       onClick={onExit}
-      className="fixed bottom-20 right-4 z-[9999] flex items-center gap-2 border px-4 py-2 text-xs font-bold uppercase tracking-widest shadow-lg transition-opacity hover:opacity-80 md:bottom-6"
-      style={{
-        background: "#0a0a0a",
-        color: "#00ff41",
-        borderColor: "#00ff41",
-        fontFamily: '"Courier New", Courier, monospace',
-        borderRadius: 0,
-      }}
+      className="fixed bottom-20 right-4 z-[9999] flex items-center gap-2 rounded-xl border border-primary bg-card px-4 py-2 text-xs font-bold uppercase tracking-widest text-primary shadow-lg transition-opacity hover:opacity-80 md:bottom-6"
     >
       <Undo2 className="retro-keep size-3.5" style={{ filter: "none" }} />
       Back to {new Date().getFullYear()}

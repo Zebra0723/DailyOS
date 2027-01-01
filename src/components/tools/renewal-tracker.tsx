@@ -30,9 +30,9 @@ function daysUntil(dateStr: string): number | null {
 function label(days: number | null): { text: string; tone: string } {
   if (days === null) return { text: "—", tone: "text-muted-foreground" };
   if (days < 0) return { text: `${Math.abs(days)}d ago`, tone: "text-muted-foreground" };
-  if (days === 0) return { text: "Today", tone: "text-red-600 dark:text-red-400" };
-  if (days <= 7) return { text: `${days}d`, tone: "text-red-600 dark:text-red-400" };
-  if (days <= 30) return { text: `${days}d`, tone: "text-amber-600 dark:text-amber-400" };
+  if (days === 0) return { text: "Today", tone: "text-destructive" };
+  if (days <= 7) return { text: `${days}d`, tone: "text-destructive" };
+  if (days <= 30) return { text: `${days}d`, tone: "text-warning-foreground" };
   return { text: `${days}d`, tone: "text-muted-foreground" };
 }
 
@@ -106,7 +106,7 @@ export function RenewalTracker() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border bg-card p-5 shadow-card">
+      <div className="animate-fade-in rounded-2xl border border-border bg-card p-5 shadow-card">
         <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
           <Input
             placeholder="e.g. Car insurance, Amazon Prime trial, boiler warranty"
@@ -132,12 +132,12 @@ export function RenewalTracker() {
       {items.length > 0 && (
         <>
           {soon > 0 && (
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-medium text-amber-800 dark:text-amber-300">
+            <div className="animate-fade-in rounded-xl border border-warning/30 bg-warning/15 px-4 py-3 text-sm font-medium text-warning-foreground">
               {soon} {soon === 1 ? "renewal is" : "renewals are"} coming up in the
               next 30 days.
             </div>
           )}
-          <div className="overflow-hidden rounded-2xl border bg-card shadow-card">
+          <div className="animate-fade-in overflow-hidden rounded-2xl border border-border bg-card shadow-card">
             {sorted.map((i) => {
               const d = daysUntil(i.date);
               const l = label(d);
@@ -171,7 +171,7 @@ export function RenewalTracker() {
             })}
           </div>
 
-          <div className="rounded-2xl border bg-gradient-to-br from-primary/10 via-accent/30 to-background p-6 text-center shadow-elevated">
+          <div className="animate-fade-up rounded-2xl border border-border bg-gradient-to-br from-primary/10 via-accent/30 to-background p-6 text-center shadow-elevated">
             <Bell className="mx-auto size-6 text-primary" />
             <h2 className="mt-3 text-xl font-bold tracking-tight">
               This list won&apos;t remind you. DailyOS will.

@@ -28,7 +28,7 @@ export function HomeWidgetShell({
   children?: React.ReactNode;
 }) {
   return (
-    <Card>
+    <Card className="animate-fade-in">
       <CardHeader className="flex-row items-center justify-between space-y-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <Icon className="size-4 text-primary" /> {title}
@@ -68,12 +68,12 @@ export function MiniStat({
   const toneClass = {
     default: "text-foreground",
     primary: "text-primary",
-    amber: "text-amber-600 dark:text-amber-400",
-    red: "text-red-600 dark:text-red-400",
-    green: "text-emerald-600 dark:text-emerald-400",
+    amber: "text-warning-foreground",
+    red: "text-destructive",
+    green: "text-success",
   }[tone];
   return (
-    <div className="rounded-lg border p-3">
+    <div className="rounded-xl border border-border bg-secondary/40 p-3">
       <p className={cn("text-xl font-semibold tabular-nums", toneClass)}>{value}</p>
       <p className="mt-0.5 text-xs text-muted-foreground">{label}</p>
     </div>
@@ -95,7 +95,7 @@ export function HomeRow({
   return (
     <Link
       href={href}
-      className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:border-primary/40"
+      className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elevated"
     >
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{title}</p>

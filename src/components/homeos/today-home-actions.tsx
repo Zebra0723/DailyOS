@@ -75,7 +75,7 @@ export function HomeOSTodayActions({ userId }: { userId: string }) {
   if (!actions || actions.length === 0) return null;
 
   return (
-    <Card className="mb-6 border-primary/20">
+    <Card className="mb-6 animate-fade-in border-primary/20">
       <CardHeader className="flex-row items-center justify-between space-y-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <Home className="size-4 text-primary" /> From HomeOS
@@ -100,7 +100,7 @@ export function HomeOSTodayActions({ userId }: { userId: string }) {
                 className={cn(
                   "grid size-5 shrink-0 place-items-center rounded-md border transition-colors",
                   done
-                    ? "border-emerald-500 bg-emerald-500 text-white"
+                    ? "border-success bg-success text-success-foreground"
                     : "border-input hover:border-primary",
                 )}
                 aria-label={done ? "Mark not done" : "Mark done"}

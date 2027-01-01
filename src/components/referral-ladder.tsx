@@ -29,7 +29,7 @@ export function ReferralLadder({ converted }: { converted: number }) {
               className={cn(
                 "flex items-center gap-3 rounded-lg border px-3 py-2 text-sm",
                 unlocked
-                  ? "border-emerald-300 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10"
+                  ? "border-success/40 bg-success/10"
                   : "bg-card",
               )}
             >
@@ -37,7 +37,7 @@ export function ReferralLadder({ converted }: { converted: number }) {
                 className={cn(
                   "grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold",
                   unlocked
-                    ? "bg-emerald-500 text-white"
+                    ? "bg-success text-success-foreground"
                     : "bg-muted text-muted-foreground",
                 )}
               >
@@ -49,7 +49,7 @@ export function ReferralLadder({ converted }: { converted: number }) {
                 <span
                   className={cn(
                     unlocked
-                      ? "text-emerald-700 dark:text-emerald-400"
+                      ? "text-success"
                       : "text-foreground",
                   )}
                 >

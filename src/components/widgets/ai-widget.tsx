@@ -37,11 +37,11 @@ const ICONS: Record<WidgetIcon, LucideIcon> = {
 // Written out in full — Tailwind can't see a class name built by interpolation.
 const ACCENTS: Record<Accent, { text: string; soft: string; bar: string }> = {
   primary: { text: "text-primary", soft: "bg-primary/10", bar: "bg-primary" },
-  emerald: { text: "text-emerald-600 dark:text-emerald-400", soft: "bg-emerald-500/10", bar: "bg-emerald-500" },
-  sky: { text: "text-sky-600 dark:text-sky-400", soft: "bg-sky-500/10", bar: "bg-sky-500" },
-  amber: { text: "text-amber-600 dark:text-amber-400", soft: "bg-amber-500/10", bar: "bg-amber-500" },
-  violet: { text: "text-violet-600 dark:text-violet-400", soft: "bg-violet-500/10", bar: "bg-violet-500" },
-  rose: { text: "text-rose-600 dark:text-rose-400", soft: "bg-rose-500/10", bar: "bg-rose-500" },
+  emerald: { text: "text-success", soft: "bg-success/12", bar: "bg-success" },
+  sky: { text: "text-primary", soft: "bg-primary/10", bar: "bg-primary" },
+  amber: { text: "text-warning", soft: "bg-warning/15", bar: "bg-warning" },
+  violet: { text: "text-primary", soft: "bg-primary/10", bar: "bg-primary" },
+  rose: { text: "text-destructive", soft: "bg-destructive/10", bar: "bg-destructive" },
 };
 
 interface BlockProps {
@@ -451,10 +451,10 @@ export function AIWidget({
   );
 
   return (
-    <Card>
+    <Card className="animate-fade-in">
       <CardHeader className="flex-row items-start justify-between space-y-0 pb-3">
         <div className="flex min-w-0 items-center gap-2">
-          <div className={cn("grid size-8 shrink-0 place-items-center rounded-lg", ACCENTS[spec.accent].soft)}>
+          <div className={cn("grid size-8 shrink-0 place-items-center rounded-xl", ACCENTS[spec.accent].soft)}>
             <Icon className={cn("size-4", ACCENTS[spec.accent].text)} />
           </div>
           <div className="min-w-0">

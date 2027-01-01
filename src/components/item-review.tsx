@@ -111,12 +111,12 @@ export function ItemReview({
   // --- Needs-text-extraction state (file uploaded, no OCR yet) ---------------
   if (item.needs_text_extraction) {
     return (
-      <div className="space-y-4">
+      <div className="animate-fade-in space-y-4">
         <Header item={item} />
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <AlertTriangle className="size-5 text-amber-500" />
+              <AlertTriangle className="size-5 text-warning" />
               Needs text to continue
             </CardTitle>
           </CardHeader>
@@ -168,11 +168,11 @@ export function ItemReview({
   // --- Failed state ----------------------------------------------------------
   if (item.status === "failed") {
     return (
-      <div className="space-y-4">
+      <div className="animate-fade-in space-y-4">
         <Header item={item} />
         <Card>
           <CardContent className="space-y-4 pt-6 text-center">
-            <div className="mx-auto grid size-12 place-items-center rounded-xl bg-destructive/10 text-destructive">
+            <div className="mx-auto grid size-12 animate-pop place-items-center rounded-xl bg-destructive/10 text-destructive">
               <AlertTriangle className="size-6" />
             </div>
             <div>
@@ -243,11 +243,11 @@ export function ItemReview({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="animate-fade-in space-y-4">
       <Header item={item} />
 
       {approved && (
-        <div className="flex items-center gap-2 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+        <div className="flex animate-fade-in items-center gap-2 rounded-xl bg-success/12 px-4 py-3 text-sm text-success">
           <CheckCircle2 className="size-4" />
           Approved and saved to your tasks, calendar and vault. Edit below and
           update anytime.
@@ -255,7 +255,7 @@ export function ItemReview({
       )}
 
       {item.handled && (
-        <div className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white">
+        <div className="flex animate-fade-in items-center gap-2 rounded-xl bg-success px-4 py-3 text-sm font-medium text-success-foreground">
           <CheckCircle2 className="size-4" />
           Handled — nothing left to do on this one.
         </div>
@@ -508,7 +508,7 @@ export function ItemReview({
       {ai && <SourceProof ai={ai} />}
 
       {/* Approve bar */}
-      <div className="sticky bottom-20 z-10 flex items-center justify-between gap-3 rounded-xl border bg-card/95 p-3 shadow-lg backdrop-blur md:bottom-4">
+      <div className="glass-strong sticky bottom-20 z-10 flex items-center justify-between gap-3 rounded-2xl p-3 shadow-elevated md:bottom-4">
         <p className="hidden text-sm text-muted-foreground sm:block">
           Nothing is saved until you approve.
         </p>
@@ -579,8 +579,8 @@ function MarkHandled({ item }: { item: InboxItem }) {
 
   if (item.handled) {
     return (
-      <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-500/20 dark:bg-emerald-500/5">
-        <p className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+      <div className="flex items-center justify-between rounded-2xl border border-success/30 bg-success/10 p-4">
+        <p className="flex items-center gap-2 text-sm font-medium text-success">
           <CheckCircle2 className="size-4" /> This item is handled.
         </p>
         <Button variant="ghost" size="sm" onClick={toggle} disabled={busy}>
@@ -592,7 +592,7 @@ function MarkHandled({ item }: { item: InboxItem }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-card sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="text-sm font-medium">All done with this one?</p>
         <p className="text-sm text-muted-foreground">

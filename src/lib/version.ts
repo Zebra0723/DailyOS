@@ -1,3 +1,3 @@
 // Bump this on each deploy so we can confirm the live site is up to date.
 // If the version shown in Settings doesn't match, the deploy didn't land.
-export const APP_VERSION = "2026.09.13 · v339 (debug batch 3: sync reconcile + referral idempotency + config RLS)";
+export const APP_VERSION = "2026.09.15 · v340 (Aurora GUI overhaul: new palette, fonts, glass surfaces)";

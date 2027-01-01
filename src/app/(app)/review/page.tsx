@@ -159,7 +159,7 @@ export default async function ReviewPage() {
       />
 
       {/* Momentum line */}
-      <Card className="mb-6 border-primary/20 bg-accent/30">
+      <Card className="mb-6 border-primary/20 bg-accent/30 animate-fade-in">
         <CardContent className="flex items-center gap-3 pt-5">
           <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
             <Sparkles className="size-5" />
@@ -201,9 +201,9 @@ export default async function ReviewPage() {
               completed.slice(0, 10).map((t) => (
                 <div
                   key={t.id}
-                  className="flex items-center gap-3 rounded-lg border bg-card p-3"
+                  className="flex items-center gap-3 rounded-xl border bg-card p-3"
                 >
-                  <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <div className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                     <CheckSquare className="size-4" />
                   </div>
                   <p className="min-w-0 flex-1 truncate text-sm font-medium">
@@ -219,7 +219,7 @@ export default async function ReviewPage() {
         <Card>
           <CardHeader className="flex-row items-center justify-between space-y-0">
             <CardTitle className="flex items-center gap-2 text-base">
-              <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400" />{" "}
+              <AlertTriangle className="size-4 text-warning" />{" "}
               Needs attention
             </CardTitle>
             <Link href="/tasks" className="text-sm text-muted-foreground hover:text-foreground">
@@ -236,7 +236,7 @@ export default async function ReviewPage() {
                 <Link
                   key={t.id}
                   href="/tasks"
-                  className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-accent/40"
+                  className="flex items-center gap-3 rounded-xl border p-3 transition hover:-translate-y-0.5 hover:bg-accent/40 hover:shadow-elevated"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{t.title}</p>
@@ -272,8 +272,8 @@ export default async function ReviewPage() {
           ) : (
             <div className="grid grid-cols-1 gap-2">
               {aheadEvents.map((e) => (
-                <div key={e.id} className="flex items-center gap-3 rounded-lg border p-3">
-                  <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground">
+                <div key={e.id} className="flex items-center gap-3 rounded-xl border p-3">
+                  <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
                     <CalendarDays className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -318,7 +318,7 @@ function StatTile({
   const toneClass = {
     default: "text-foreground",
     primary: "text-primary",
-    amber: "text-amber-600 dark:text-amber-400",
+    amber: "text-warning",
   }[tone];
   return (
     <Card>

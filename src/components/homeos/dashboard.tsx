@@ -84,9 +84,9 @@ export function HomeOSDashboard() {
     <div className="space-y-6">
       {/* Urgent house concerns — the daily nag */}
       {openConcerns.length > 0 && (
-        <Card className="border-amber-300 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-500/5">
+        <Card className="animate-fade-in border-warning/30 bg-warning/10">
           <CardContent className="pt-5">
-            <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-amber-400">
+            <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-warning">
               <AlertTriangle className="size-4" />
               Urgent — {openConcerns.length} house concern
               {openConcerns.length > 1 ? "s" : ""} to sort
@@ -106,7 +106,7 @@ export function HomeOSDashboard() {
             </div>
             <button
               onClick={() => go("urgent")}
-              className="mt-3 text-xs font-medium text-amber-700 hover:underline dark:text-amber-400"
+              className="mt-3 text-xs font-medium text-warning hover:underline"
             >
               Manage concerns →
             </button>
@@ -135,22 +135,22 @@ export function HomeOSDashboard() {
       <Card
         className={
           scoreTone === "green"
-            ? "border-emerald-200 bg-emerald-50/50 dark:border-emerald-500/20 dark:bg-emerald-500/5"
+            ? "border-success/30 bg-success/10"
             : scoreTone === "amber"
-              ? "border-amber-200 bg-amber-50/50 dark:border-amber-500/20 dark:bg-amber-500/5"
-              : "border-red-200 bg-red-50/50 dark:border-red-500/20 dark:bg-red-500/5"
+              ? "border-warning/30 bg-warning/10"
+              : "border-destructive/30 bg-destructive/10"
         }
       >
         <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <div
               className={
-                "grid size-20 shrink-0 place-items-center rounded-2xl text-3xl font-bold text-white " +
+                "grid size-20 shrink-0 place-items-center rounded-2xl text-3xl font-bold " +
                 (scoreTone === "green"
-                  ? "bg-emerald-500"
+                  ? "bg-success text-success-foreground"
                   : scoreTone === "amber"
-                    ? "bg-amber-500"
-                    : "bg-red-500")
+                    ? "bg-warning text-warning-foreground"
+                    : "bg-destructive text-destructive-foreground")
               }
             >
               {score.score}
@@ -292,7 +292,7 @@ export function HomeOSDashboard() {
                   <CheckCircle2
                     className={
                       "size-4 shrink-0 " +
-                      (t.status === "Done" ? "text-emerald-500" : "text-muted-foreground")
+                      (t.status === "Done" ? "text-success" : "text-muted-foreground")
                     }
                   />
                   <div className="min-w-0 flex-1">

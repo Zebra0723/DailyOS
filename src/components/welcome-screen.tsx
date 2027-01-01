@@ -51,7 +51,7 @@ export function WelcomeScreen({ name }: { name: string }) {
         </div>
 
         <div className="mt-7 flex justify-center">
-          <Button onClick={() => done(true)} disabled={leaving}>
+          <Button variant="gradient" onClick={() => done(true)} disabled={leaving}>
             {leaving ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
@@ -60,7 +60,7 @@ export function WelcomeScreen({ name }: { name: string }) {
           </Button>
         </div>
 
-        <div className="mt-6 rounded-xl border border-primary/30 bg-accent/20 p-4 text-left animate-fade-in">
+        <div className="mt-6 rounded-2xl border border-primary/30 bg-accent/20 p-4 text-left animate-fade-in">
           <div className="flex items-center gap-2">
             <Smartphone className="size-4 text-primary" />
             <p className="text-sm font-medium">Install DailyOS</p>
@@ -107,7 +107,7 @@ function IntroStep({ name }: { name: string }) {
             (stage === 0 ? "opacity-100" : "opacity-60")
           }
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
             <FileText className="size-4" />
           </span>
           <div className="min-w-0">
@@ -127,7 +127,7 @@ function IntroStep({ name }: { name: string }) {
               (stage === 1
                 ? "bg-primary/10 text-primary opacity-100"
                 : stage === 2
-                  ? "bg-emerald-500/10 text-emerald-600 opacity-100"
+                  ? "bg-success/12 text-success opacity-100"
                   : "opacity-0")
             }
           >
@@ -148,7 +148,7 @@ function IntroStep({ name }: { name: string }) {
               }
               style={{ transitionDelay: stage === 2 ? `${i * 160}ms` : "0ms" }}
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                 <r.icon className="size-4" />
               </span>
               <div className="min-w-0">

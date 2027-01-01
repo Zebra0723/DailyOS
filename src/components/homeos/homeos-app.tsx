@@ -54,7 +54,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-elevated">
+          <div className="grid size-11 place-items-center rounded-2xl bg-gradient-primary text-white shadow-elevated">
             <Home className="size-5" />
           </div>
           <div>
@@ -79,7 +79,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile sub-navigation (desktop uses the top nav's contextual bar) */}
       <div className="-mx-1 overflow-x-auto pb-1 lg:hidden">
-        <div className="flex w-max gap-1 rounded-xl border bg-card/60 p-1">
+        <div className="glass flex w-max gap-1 rounded-xl p-1">
           {HOME_SECTIONS.map((s) => {
             const active = isActive(s.seg);
             return (
@@ -101,7 +101,7 @@ function Shell({ children }: { children: React.ReactNode }) {
                       "ml-0.5 rounded-full px-1.5 text-[11px] font-semibold",
                       active
                         ? "bg-primary-foreground/20"
-                        : "bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300",
+                        : "bg-destructive/15 text-destructive",
                     )}
                   >
                     {openAlerts}

@@ -127,7 +127,7 @@ export function DeviceOps() {
   ]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       <Section
         title="DeviceOS"
         description="Track appliances, electronics, issues, warranties, and maintenance."
@@ -289,7 +289,7 @@ function DeviceCard({
   const brandModel = [device.brand, device.model].filter(Boolean).join(" ");
   return (
     <Card
-      className="cursor-pointer transition-colors hover:bg-accent/40"
+      className="cursor-pointer transition hover:-translate-y-0.5 hover:bg-accent/40 hover:shadow-elevated"
       onClick={onOpen}
     >
       <CardContent className="flex flex-col gap-2 p-4">
@@ -308,7 +308,7 @@ function DeviceCard({
         )}
 
         {device.status === "Issue" && device.issueDescription && (
-          <div className="line-clamp-2 text-sm text-amber-700 dark:text-amber-400">
+          <div className="line-clamp-2 text-sm text-warning">
             {device.issueDescription}
           </div>
         )}
@@ -317,9 +317,9 @@ function DeviceCard({
           {device.warrantyEndDate && (
             <span
               className={cn(
-                isOverdue(device.warrantyEndDate) && "text-red-600 dark:text-red-400",
+                isOverdue(device.warrantyEndDate) && "text-destructive",
                 isWithinDays(device.warrantyEndDate, 30) &&
-                  "text-amber-600 dark:text-amber-400",
+                  "text-warning",
               )}
             >
               Warranty {relativeLabel(device.warrantyEndDate)}
@@ -331,7 +331,7 @@ function DeviceCard({
           {device.maintenanceIntervalDays != null && (
             <span
               className={cn(
-                maintenanceDue && "text-red-600 dark:text-red-400",
+                maintenanceDue && "text-destructive",
               )}
             >
               Maint. every {device.maintenanceIntervalDays}d
@@ -556,7 +556,7 @@ function DeviceDrawer({
 
         {/* Suggestion */}
         <div className="flex gap-3 rounded-lg border bg-muted/40 p-3 text-sm">
-          <Lightbulb className="mt-0.5 size-4 shrink-0 text-amber-500" />
+          <Lightbulb className="mt-0.5 size-4 shrink-0 text-warning" />
           <div>
             <div className="font-medium">Suggestion</div>
             <p className="text-muted-foreground">{suggestion}</p>

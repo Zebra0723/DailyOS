@@ -41,7 +41,7 @@ export function HomeDeliveriesWidget() {
     <HomeWidgetShell title="Deliveries" icon={Truck} href="/homeos/arrivals" linkLabel="Track">
       {problems.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-medium text-red-600 dark:text-red-400">
+          <p className="text-xs font-medium text-destructive">
             Needs attention
           </p>
           {problems.slice(0, 3).map((a) => (
@@ -51,7 +51,7 @@ export function HomeDeliveriesWidget() {
               title={a.title}
               meta={a.company ?? a.type}
               trailing={
-                <span className="shrink-0 text-xs text-red-600 dark:text-red-400">
+                <span className="shrink-0 text-xs text-destructive">
                   {a.status}
                 </span>
               }
@@ -70,7 +70,7 @@ export function HomeDeliveriesWidget() {
               meta={[a.company, a.expectedTimeWindow].filter(Boolean).join(" · ") || a.type}
               trailing={
                 a.needsSomeoneHome ? (
-                  <span className="shrink-0 text-xs text-amber-600 dark:text-amber-400">
+                  <span className="shrink-0 text-xs text-warning-foreground">
                     Be in
                   </span>
                 ) : null

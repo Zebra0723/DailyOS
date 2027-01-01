@@ -3,7 +3,7 @@ export const metadata = { title: "Privacy Policy · DailyOS" };
 export default function PrivacyPage() {
   return (
     <>
-      <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+      <div className="animate-fade-in rounded-2xl border border-warning/30 bg-warning/15 p-4 text-sm text-warning-foreground">
         <strong>Draft — pending legal review.</strong> This policy reflects how
         DailyOS works today and follows UK GDPR / Data Protection Act 2018
         structure. It should still be reviewed by a UK solicitor before launch,

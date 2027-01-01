@@ -254,7 +254,7 @@ export function HomeAlerts() {
                             className={cn(
                               "inline-flex items-center gap-1 text-xs",
                               isOverdue(alert.dueDate)
-                                ? "text-red-600 dark:text-red-400"
+                                ? "text-destructive"
                                 : "text-muted-foreground",
                             )}
                           >

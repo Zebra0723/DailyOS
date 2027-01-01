@@ -30,13 +30,16 @@ export function StatCard({
   const toneClasses: Record<string, string> = {
     default: "text-foreground",
     primary: "text-primary",
-    amber: "text-amber-600 dark:text-amber-400",
-    red: "text-red-600 dark:text-red-400",
-    green: "text-emerald-600 dark:text-emerald-400",
+    amber: "text-warning",
+    red: "text-destructive",
+    green: "text-success",
   };
   return (
     <Card
-      className={cn(onClick && "cursor-pointer transition-colors hover:bg-accent/40")}
+      className={cn(
+        onClick &&
+          "cursor-pointer transition hover:-translate-y-0.5 hover:bg-accent/40 hover:shadow-elevated",
+      )}
       onClick={onClick}
     >
       <CardContent className="flex flex-col gap-1 p-3 sm:p-4">
@@ -77,10 +80,10 @@ export function StatusPill({
   tone: "green" | "amber" | "red" | "blue" | "grey";
 }) {
   const map: Record<string, string> = {
-    green: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400",
-    amber: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400",
-    red: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-400",
-    blue: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400",
+    green: "bg-success/12 text-success",
+    amber: "bg-warning/15 text-warning-foreground dark:text-warning",
+    red: "bg-destructive/12 text-destructive",
+    blue: "bg-primary/12 text-primary",
     grey: "bg-muted text-muted-foreground",
   };
   return (
@@ -165,7 +168,7 @@ export function Drawer({
         onClick={onClose}
         aria-hidden
       />
-      <div className="relative flex h-full w-full max-w-md flex-col border-l bg-background shadow-elevated">
+      <div className="glass-strong animate-fade-in relative flex h-full w-full max-w-md flex-col border-l shadow-elevated">
         <div className="flex items-center justify-between border-b px-5 py-4">
           <h2 className="font-display text-lg font-semibold">{title}</h2>
           <button
@@ -206,7 +209,7 @@ export function Modal({
         onClick={onClose}
         aria-hidden
       />
-      <div className="relative flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl border bg-background shadow-elevated">
+      <div className="glass-strong animate-scale-in relative flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl shadow-elevated">
         <div className="flex items-center justify-between border-b px-5 py-4">
           <h2 className="font-display text-lg font-semibold">{title}</h2>
           <button

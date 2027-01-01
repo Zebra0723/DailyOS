@@ -42,7 +42,7 @@ export function HomeCalendarWidget() {
               <span
                 className={
                   e.critical
-                    ? "shrink-0 text-xs text-red-600 dark:text-red-400"
+                    ? "shrink-0 text-xs text-destructive"
                     : "shrink-0 text-xs text-muted-foreground"
                 }
               >

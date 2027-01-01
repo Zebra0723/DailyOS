@@ -24,20 +24,20 @@ export function HomeControlScoreWidget() {
   const { score, label, explanation } = getHomeControlScore(data);
   const tone =
     score >= 90
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-success"
       : score >= 75
         ? "text-primary"
         : score >= 55
-          ? "text-amber-600 dark:text-amber-400"
-          : "text-red-600 dark:text-red-400";
+          ? "text-warning-foreground"
+          : "text-destructive";
   const bar =
     score >= 90
-      ? "bg-emerald-500"
+      ? "bg-success"
       : score >= 75
         ? "bg-primary"
         : score >= 55
-          ? "bg-amber-500"
-          : "bg-red-500";
+          ? "bg-warning"
+          : "bg-destructive";
 
   return (
     <HomeWidgetShell title="Home Control Score" icon={Gauge} href="/homeos">

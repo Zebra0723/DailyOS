@@ -32,7 +32,7 @@ const icons = {
 };
 
 const accent = {
-  success: "text-emerald-500",
+  success: "text-success",
   error: "text-destructive",
   info: "text-primary",
 };
@@ -60,7 +60,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           return (
             <div
               key={t.id}
-              className="pointer-events-auto flex animate-fade-in items-start gap-3 rounded-xl border bg-card p-4 shadow-lg"
+              className="glass-strong pointer-events-auto flex animate-scale-in items-start gap-3 rounded-2xl p-4 shadow-elevated"
             >
               <Icon className={cn("mt-0.5 size-5 shrink-0", accent[t.variant])} />
               <div className="flex-1">

@@ -22,8 +22,8 @@ export default async function SubscriptionsPage() {
   return (
     <div className="mx-auto max-w-4xl">
       {/* Hero */}
-      <div className="mb-8 overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/10 via-accent/40 to-background p-8 text-center sm:p-10">
-        <div className="mx-auto mb-4 inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+      <div className="mb-8 overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/10 via-accent/40 to-background p-8 text-center shadow-card animate-fade-in sm:p-10">
+        <div className="mx-auto mb-4 inline-flex items-center gap-1.5 rounded-full glass px-3 py-1 text-xs font-medium text-muted-foreground">
           <Sparkles className="size-3.5 text-primary" /> Your plan
         </div>
         <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -38,7 +38,7 @@ export default async function SubscriptionsPage() {
       <PricingTable userId={user?.id} />
 
       {/* Refer a friend — 10% off for both */}
-      <div className="mt-10 overflow-hidden rounded-3xl border bg-card p-6 shadow-card sm:p-8">
+      <div className="mt-10 overflow-hidden rounded-3xl border bg-card p-6 shadow-card animate-fade-up sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
             <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
@@ -74,7 +74,7 @@ export default async function SubscriptionsPage() {
               <div className="text-muted-foreground">Invited</div>
             </div>
             <div>
-              <div className="text-2xl font-semibold text-emerald-600 dark:text-emerald-400">
+              <div className="text-2xl font-semibold text-success">
                 {referrals.converted}
               </div>
               <div className="text-muted-foreground">Subscribed</div>

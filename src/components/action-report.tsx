@@ -62,7 +62,7 @@ function DetailGroup({ label, values }: { label: string; values: string[] }) {
       </p>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         {values.map((v, i) => (
-          <span key={i} className="rounded-md bg-muted px-2 py-1 text-sm">
+          <span key={i} className="rounded-full bg-muted px-2.5 py-1 text-sm">
             {v}
           </span>
         ))}
@@ -107,16 +107,16 @@ export function ImportantDetails({ ai }: { ai: ExtractionResult }) {
 export function WatchOuts({ ai }: { ai: ExtractionResult }) {
   if (!ai.watch_outs?.length) return null;
   return (
-    <Card className="border-amber-200/70 bg-amber-50/40 dark:border-amber-500/20 dark:bg-amber-500/5">
+    <Card className="border-warning/30 bg-warning/10">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <AlertTriangle className="size-4 text-amber-500" /> Watch-outs
+          <AlertTriangle className="size-4 text-warning" /> Watch-outs
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
         {ai.watch_outs.map((w, i) => (
           <div key={i} className="flex gap-3">
-            <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-amber-500" />
+            <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-warning" />
             <div>
               <p className="text-sm font-medium">{w.title}</p>
               {w.detail && (

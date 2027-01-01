@@ -188,7 +188,7 @@ export function JournalManager({ userId }: { userId: string }) {
   const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl animate-fade-in">
       <PageHeader
         title="Journal"
         description="One line a day. Your life in sentences."
@@ -225,7 +225,7 @@ export function JournalManager({ userId }: { userId: string }) {
       <div className="mb-5 grid grid-cols-3 gap-3">
         <Card>
           <CardContent className="flex flex-col items-center py-4">
-            <span className="flex items-center gap-1 text-2xl font-bold text-orange-500">
+            <span className="flex items-center gap-1 text-2xl font-bold text-warning">
               <Flame className="size-5" /> {streak}
             </span>
             <span className="text-xs text-muted-foreground">Current streak</span>

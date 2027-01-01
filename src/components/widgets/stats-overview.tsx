@@ -59,10 +59,10 @@ function StatTile({ href, label, value, hint, icon: Icon, tone = "default" }: {
   href: string; label: string; value: number; hint: string;
   icon: React.ComponentType<{ className?: string }>; tone?: "default" | "primary" | "amber";
 }) {
-  const toneClass = { default: "text-foreground", primary: "text-primary", amber: "text-amber-600 dark:text-amber-400" }[tone];
+  const toneClass = { default: "text-foreground", primary: "text-primary", amber: "text-warning" }[tone];
   return (
     <Link href={href}>
-      <Card className="transition-colors hover:bg-accent/40">
+      <Card className="transition hover:-translate-y-0.5 hover:bg-accent/40 hover:shadow-elevated">
         <CardContent className="p-4">
           <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
             <Icon className="size-3.5 shrink-0" /><span className="truncate">{label}</span>

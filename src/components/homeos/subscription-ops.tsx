@@ -250,7 +250,7 @@ export function SubscriptionOps() {
   // Empty state --------------------------------------------------------------
   if (subscriptions.length === 0) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6 animate-fade-in">
         <Header />
         <HomeEmpty message="No subscriptions yet. Add your first subscription to track renewals, trials, and spend." />
       </div>
@@ -258,7 +258,7 @@ export function SubscriptionOps() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       <Header />
 
       {/* Summary stat cards */}
@@ -523,7 +523,7 @@ function SubscriptionCard({
   return (
     <Card
       onClick={onClick}
-      className="cursor-pointer transition-colors hover:bg-accent/40"
+      className="cursor-pointer transition hover:-translate-y-0.5 hover:bg-accent/40 hover:shadow-elevated"
     >
       <CardContent className="space-y-3 p-4">
         <div className="flex items-start justify-between gap-2">
@@ -563,7 +563,7 @@ function SubscriptionCard({
             </span>
           )}
           {sub.trialEndDate && (
-            <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1 text-warning">
               <CalendarClock className="size-3" />
               trial {relativeLabel(sub.trialEndDate)}
             </span>

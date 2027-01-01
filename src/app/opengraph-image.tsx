@@ -17,8 +17,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #f3f8fc 0%, #d6e8f4 100%)",
-          color: "#183040",
+          background: "linear-gradient(135deg, #f6f7fc 0%, #ffffff 100%)",
+          color: "#15172a",
           fontFamily: "sans-serif",
         }}
       >
@@ -31,7 +31,7 @@ export default function OpengraphImage() {
               borderRadius: 28,
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #1976a8, #21577d)",
+              background: "linear-gradient(135deg, #7c3aed, #3b82f6)",
             }}
           >
             <svg
@@ -52,7 +52,7 @@ export default function OpengraphImage() {
             </svg>
           </div>
           <div style={{ display: "flex", fontSize: 52, fontWeight: 700 }}>
-            <span style={{ color: "#1976a8" }}>Daily</span>
+            <span style={{ color: "#7c3aed" }}>Daily</span>
             <span>OS</span>
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function OpengraphImage() {
           }}
         >
           <div style={{ display: "flex" }}>Your life admin,</div>
-          <div style={{ display: "flex", color: "#1976a8" }}>
+          <div style={{ display: "flex", color: "#7c3aed" }}>
             finally handled.
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function OpengraphImage() {
             marginTop: 30,
             display: "flex",
             fontSize: 32,
-            color: "#6b5c4d",
+            color: "#6b6e82",
           }}
         >
           Receipts, letters &amp; bookings → tasks, calendar &amp; a tidy vault.

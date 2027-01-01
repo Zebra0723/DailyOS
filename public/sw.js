@@ -15,8 +15,8 @@
 // serves the last page you visited together with the chunks it was built with.
 
 // Bumped to v6: purge any pre-fix PAGES_CACHE that may hold personalised pages.
-const VERSION = "v6";
-const DEPLOY = "339";
+const VERSION = "v7";
+const DEPLOY = "340";
 const STATIC_CACHE = `dailyos-static-${VERSION}`;
 const PAGES_CACHE = `dailyos-pages-${VERSION}`;
 

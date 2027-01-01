@@ -33,13 +33,7 @@ export function BirthdayBanner() {
   }
 
   return (
-    <div
-      className="relative overflow-hidden"
-      style={{
-        backgroundImage:
-          "linear-gradient(90deg,#21577d,#1976a8,#9adbdc,#1976a8,#21577d)",
-      }}
-    >
+    <div className="bg-gradient-primary relative overflow-hidden">
       <div className="relative flex items-center justify-center gap-2 px-10 py-3.5 text-center sm:gap-4 sm:py-4">
         <span className="animate-bounce text-2xl sm:text-3xl" aria-hidden="true">
           🎉🎂🎈
@@ -53,7 +47,7 @@ export function BirthdayBanner() {
         <button
           onClick={dismiss}
           aria-label="Dismiss"
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
         >
           <X className="size-4" />
         </button>

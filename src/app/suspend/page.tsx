@@ -40,10 +40,10 @@ export default function SuspendPage({
     <div className="grid min-h-screen place-items-center bg-muted/20 px-6">
       <div className="w-full max-w-md text-center">
         <Logo className="mx-auto" />
-        <div className="mt-8 rounded-2xl border bg-card p-8 shadow-card">
+        <div className="mt-8 animate-fade-up rounded-2xl border border-border bg-card p-8 shadow-card">
           {state === "done" ? (
             <>
-              <CheckCircle2 className="mx-auto size-8 text-emerald-600" />
+              <CheckCircle2 className="mx-auto size-8 animate-pop text-success" />
               <h1 className="mt-4 text-xl font-semibold">Account suspended</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 The account has been suspended and can no longer sign in.

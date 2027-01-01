@@ -84,10 +84,10 @@ export function TasksManager({ tasks }: { tasks: ExtractedTask[] }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 animate-fade-in">
       {/* Quick add */}
       {open ? (
-        <Card>
+        <Card className="animate-scale-in">
           <CardContent className="space-y-3 pt-5">
             <Input
               autoFocus
@@ -118,7 +118,7 @@ export function TasksManager({ tasks }: { tasks: ExtractedTask[] }) {
               <option value="monthly">Repeats monthly</option>
             </Select>
             {recurrence !== "none" && !dueDate && (
-              <p className="text-xs text-amber-600 dark:text-amber-400">
+              <p className="text-xs text-warning">
                 Add a due date so the repeat has a starting point.
               </p>
             )}

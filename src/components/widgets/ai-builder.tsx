@@ -89,14 +89,14 @@ export function AIBuilderWidget({
   }
 
   return (
-    <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-orange-500/5">
+    <Card className="animate-fade-in border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <Sparkles className="size-4 text-amber-600 dark:text-amber-400" />
-          <span className="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent dark:from-amber-400 dark:to-orange-400">
+          <Sparkles className="size-4 text-primary" />
+          <span className="text-gradient">
             AI Feature Builder
           </span>
-          <span className="rounded-full bg-gradient-to-r from-amber-500/10 to-orange-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
             Pro
           </span>
         </CardTitle>
@@ -129,7 +129,8 @@ export function AIBuilderWidget({
             <Button
               onClick={build}
               disabled={building || !prompt.trim()}
-              className="w-full bg-gradient-to-r from-amber-600 to-orange-600 text-white hover:from-amber-700 hover:to-orange-700"
+              variant="gradient"
+              className="w-full"
             >
               {building ? (
                 <>
@@ -168,12 +169,12 @@ export function AIBuilderWidget({
         {draft && preview && (
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <Check className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <Check className="size-4 text-success" />
               <p className="text-sm font-medium">Here&apos;s what I built — try it out.</p>
             </div>
 
             {/* The real widget, fully interactive, but nothing is saved yet. */}
-            <div className="rounded-xl border bg-background p-1">
+            <div className="rounded-2xl border bg-background p-1">
               <AIWidget spec={draft} state={preview} onChange={setPreview} />
             </div>
 

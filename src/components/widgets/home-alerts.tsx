@@ -61,9 +61,9 @@ export function HomeAlertsWidget() {
               <span
                 className={
                   a.severity === "Critical"
-                    ? "shrink-0 text-xs text-red-600 dark:text-red-400"
+                    ? "shrink-0 text-xs text-destructive"
                     : a.severity === "Warning"
-                      ? "shrink-0 text-xs text-amber-600 dark:text-amber-400"
+                      ? "shrink-0 text-xs text-warning-foreground"
                       : "shrink-0 text-xs text-muted-foreground"
                 }
               >

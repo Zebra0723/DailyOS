@@ -81,7 +81,7 @@ export function HabitTrackerWidget({ userId }: { userId?: string }) {
   }
 
   return (
-    <Card>
+    <Card className="animate-fade-in">
       <CardHeader className="flex-row items-center justify-between space-y-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <Flame className="size-4 text-primary" /> Habits
@@ -112,7 +112,7 @@ export function HabitTrackerWidget({ userId }: { userId?: string }) {
                 <p className={`text-sm font-medium ${done ? "line-through text-muted-foreground" : ""}`}>{h.name}</p>
               </div>
               {s > 0 && (
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-warning">
                   <Flame className="size-3" /> {s}d
                 </span>
               )}

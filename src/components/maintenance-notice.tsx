@@ -25,7 +25,7 @@ export function MaintenanceNotice() {
   if (!on) return null;
 
   return (
-    <div className="flex items-center justify-center gap-2 bg-amber-500 px-4 py-2 text-center text-sm font-semibold text-amber-950">
+    <div className="flex animate-fade-in items-center justify-center gap-2 bg-warning/15 px-4 py-2 text-center text-sm font-semibold text-warning-foreground">
       <Wrench className="size-4 shrink-0" />
       <span>
         DailyOS is undergoing scheduled maintenance — some things may be

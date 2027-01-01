@@ -59,8 +59,8 @@ export function HomeVaultWidget() {
                 <span
                   className={
                     isOverdue(d.expiryDate)
-                      ? "shrink-0 text-xs text-red-600 dark:text-red-400"
-                      : "shrink-0 text-xs text-amber-600 dark:text-amber-400"
+                      ? "shrink-0 text-xs text-destructive"
+                      : "shrink-0 text-xs text-warning-foreground"
                   }
                 >
                   {relativeLabel(d.expiryDate)}
