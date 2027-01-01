@@ -223,6 +223,31 @@
     background-clip: text;
     color: transparent;
   }
+  /* Glossy shine that sweeps across a button on hover. */
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(0 0% 100% / 0.38) 50%,
+      transparent 100%
+    );
+    transition: transform 0.7s var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .btn-sheen:hover::before {
+    transform: translateX(120%) skewX(-18deg);
+  }
+
   /* A 1px gradient hairline/ring, e.g. on feature cards and the active avatar. */
   .ring-gradient {
     position: relative;

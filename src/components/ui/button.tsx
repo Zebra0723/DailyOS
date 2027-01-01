@@ -4,27 +4,29 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-200 ease-out-expo active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 ease-out-expo active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
+        // The signature button: violet→blue gradient, glossy inset edge, a glow
+        // that blooms on hover, a lift, and a shine that sweeps across.
         default:
-          "bg-primary text-primary-foreground shadow-card hover:bg-primary/90 hover:shadow-elevated hover:-translate-y-px",
+          "btn-sheen bg-gradient-primary text-white shadow-glow ring-1 ring-inset ring-white/20 hover:-translate-y-0.5 hover:shadow-glow-lg",
         gradient:
-          "bg-gradient-primary text-white shadow-elevated hover:brightness-[1.06] hover:-translate-y-px",
+          "btn-sheen bg-gradient-primary text-white shadow-glow ring-1 ring-inset ring-white/20 hover:-translate-y-0.5 hover:shadow-glow-lg",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-card hover:bg-destructive/90 hover:-translate-y-px",
+          "btn-sheen bg-destructive text-destructive-foreground shadow-glow-destructive ring-1 ring-inset ring-white/20 hover:-translate-y-0.5 hover:shadow-glow-destructive-lg",
         outline:
-          "border border-input bg-card/70 backdrop-blur-sm hover:bg-accent hover:text-accent-foreground hover:border-accent",
+          "border border-input bg-card/70 backdrop-blur-sm hover:border-primary/45 hover:bg-accent hover:text-accent-foreground hover:-translate-y-0.5 hover:shadow-card",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/70",
+          "bg-secondary text-secondary-foreground ring-1 ring-inset ring-border/60 hover:bg-secondary/70 hover:-translate-y-0.5",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3 text-xs",
-        lg: "h-12 rounded-lg px-6 text-base",
+        sm: "h-9 rounded-lg px-3.5 text-xs",
+        lg: "h-12 rounded-xl px-6 text-base",
         icon: "h-10 w-10",
       },
     },

@@ -77,7 +77,10 @@ const config: Config = {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       boxShadow: {
-        glow: "0 0 0 1px hsl(var(--primary) / 0.12), 0 8px 30px -10px hsl(var(--primary) / 0.45)",
+        glow: "0 4px 16px -4px hsl(var(--primary) / 0.5)",
+        "glow-lg": "0 12px 32px -6px hsl(var(--primary) / 0.72)",
+        "glow-destructive": "0 4px 16px -4px hsl(var(--destructive) / 0.5)",
+        "glow-destructive-lg": "0 12px 32px -6px hsl(var(--destructive) / 0.72)",
       },
       keyframes: {
         "accordion-down": {

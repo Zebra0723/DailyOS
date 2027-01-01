@@ -83,12 +83,13 @@ export default function GlobalError({
               style={{
                 appearance: "none",
                 border: "none",
-                borderRadius: 10,
-                padding: "10px 18px",
+                borderRadius: 12,
+                padding: "11px 20px",
                 fontSize: 14,
                 fontWeight: 600,
                 color: "#fff",
-                background: "#7c3aed",
+                background: "linear-gradient(135deg, #7c3aed, #6366f1 52%, #3b82f6)",
+                boxShadow: "0 8px 22px -6px rgba(99,82,237,0.6)",
                 cursor: "pointer",
               }}
             >
@@ -100,12 +101,12 @@ export default function GlobalError({
               style={{
                 appearance: "none",
                 border: "1px solid #e5e7f2",
-                borderRadius: 10,
-                padding: "10px 18px",
+                borderRadius: 12,
+                padding: "11px 20px",
                 fontSize: 14,
                 fontWeight: 600,
                 color: "#15172a",
-                background: "transparent",
+                background: "#fff",
                 cursor: "pointer",
               }}
             >
